@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Card game",
+      "description": "Describe your card game, get a print-and-play deck with backs, rules and a box to fold.",
+      "skills": ["cardgame-md"]
+    }
+  ]
+}

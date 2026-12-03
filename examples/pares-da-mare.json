@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/cardgame-md.schema.json",
+  "name": "Pares da Maré",
+  "tagline": "Um jogo de memória para pequenos exploradores do mar. Vira duas cartas e encontra os pares!",
+  "designer": "Beatriz Lobo Vaz",
+  "players": "1–4",
+  "age": "4+",
+  "time": "15 min",
+  "lang": "pt-PT",
+  "theme": "bright",
+  "size": "mini",
+  "paper": "a4",
+  "types": [
+    { "id": "mar", "label": "Mar", "colour": "#2fb6e8", "show": ["art"] },
+    { "id": "praia", "label": "Praia", "colour": "#ff8a3d", "show": ["art"] },
+    { "id": "fundo", "label": "Fundo", "colour": "#7b5cff", "show": ["art"] }
+  ],
+  "cards": [
+    { "title": "Peixe", "type": "mar", "icon": "fish", "quantity": 2 },
+    { "title": "Baleia", "type": "mar", "icon": "whale", "quantity": 2 },
+    { "title": "Tartaruga", "type": "mar", "icon": "turtle", "quantity": 2 },
+    { "title": "Onda", "type": "mar", "icon": "wave", "quantity": 2 },
+    { "title": "Concha", "type": "praia", "icon": "shell", "quantity": 2 },
+    { "title": "Caranguejo", "type": "praia", "icon": "crab", "quantity": 2 },
+    { "title": "Estrela", "type": "praia", "icon": "star", "quantity": 2 },
+    { "title": "Barco", "type": "praia", "icon": "boat", "quantity": 2 },
+    { "title": "Polvo", "type": "fundo", "icon": "octopus", "quantity": 2 },
+    { "title": "Âncora", "type": "fundo", "icon": "anchor", "quantity": 2 },
+    { "title": "Caracol", "type": "fundo", "icon": "snail", "quantity": 2 },
+    { "title": "Lua", "type": "fundo", "icon": "moon", "quantity": 2 }
+  ],
+  "rules": "# Como se joga\nBaralha as cartas e põe-nas todas viradas para baixo, em filas.\n\n# Na tua vez\n1. Vira duas cartas.\n2. Se forem iguais, ficas com o par e jogas outra vez.\n3. Se forem diferentes, volta a virá-las para baixo. Joga a pessoa seguinte.\n\n> Diz o nome do animal ou da coisa em voz alta. Ajuda a lembrar onde está!\n\n# Quem ganha?\nQuando já não houver cartas na mesa, conta os teus pares. Ganha quem tiver mais.\n\n# Para os mais pequenos\nJoguem com seis pares só. Deixem as cartas viradas para cima durante dez segundos antes de começar.",
+  "table": { "hand": 6 }
+}

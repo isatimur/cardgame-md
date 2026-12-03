@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="cardgame-md">
+<title>Drift Ledger · rules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+@page{size:279.4mm 215.9mm;margin:0}
+:root{--pw:139.7mm;--ph:215.9mm;--bw:279.4mm;--bh:215.9mm;--cw:63mm;--ch:88mm;--k:1;--fs:7.6pt}
+@media print{html,body{width:279.4mm}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#c9cbc6;color:#17191c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 20px;background:#15171a;color:#eceee9;font-size:14px;line-height:1.4}
+.bar b{font-weight:650}
+.bar span{color:#aeb3ad}
+.bar .warn{color:#ffb1b8;font-weight:600;flex-basis:100%}
+.bar button{margin-inline-start:auto;font:650 14px/1 system-ui,sans-serif;background:#f4d35e;color:#15171a;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 64px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.cut{position:absolute;background:#17191c}
+.sheet-label{position:absolute;font:500 2.2mm/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#676c66;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.previews{display:flex;flex-wrap:wrap;gap:44px 56px;justify-content:center;align-items:flex-start;padding:36px 20px 64px}
+.pv{display:flex;flex-direction:column;gap:16px;align-items:center}
+.pv-row{display:flex;gap:12px;align-items:flex-start}
+.pv .card{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.18);border-radius:2.5mm}
+.pv figcaption{font:500 15px/1.35 system-ui,sans-serif;color:#17191c;text-align:center;max-width:52em}
+.pv figcaption b{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.pv figcaption span{display:block;color:#4d524c;font-weight:400;font-size:13.5px}
+@media screen and (max-width:860px){.sheets{zoom:.46}.previews{zoom:.6}}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.card{position:absolute;width:var(--cw);height:var(--ch);overflow:hidden;font-size:var(--fs);line-height:1.22;overflow-wrap:break-word;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--paper)}
+.card.front{display:flex;flex-direction:column}
+.c-head{flex:none;position:relative;display:flex;align-items:center;gap:.45em;min-width:0}
+.c-title{flex:1 1 auto;min-width:0;margin:0;font-weight:inherit;white-space:nowrap;overflow:hidden;font-size:calc(var(--ts,1)*1.55em);line-height:1.15}
+.c-title.wrap{white-space:normal}
+.c-num{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.c-num b{font-size:1.6em}
+.c-num small{font-size:.56em;text-transform:uppercase;letter-spacing:.06em;margin-top:.2em;white-space:nowrap}
+.c-art{flex:1 1 auto;min-height:20%;position:relative;overflow:hidden;display:grid;place-items:center}
+.c-art .art,.c-art .art-bg{position:absolute;inset:0;width:100%;height:100%}
+.c-art .art-icon{position:relative;width:auto;height:60%;max-width:60%;aspect-ratio:1}
+.c-glyph{position:relative;font-family:var(--display);font-weight:var(--display-weight,700);font-size:5.2em;line-height:1;white-space:nowrap}
+.c-type{flex:none;display:flex;gap:.5em;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7em;line-height:1.3;min-width:0}
+.c-type span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-text{flex:0 1 auto;max-height:47%;min-height:0;overflow:hidden;position:relative}
+.c-fit{font-size:calc(var(--scale,1)*1em)}
+.c-rules{margin:0}
+.c-flavour{margin:.55em 0 0;font-style:italic}
+.c-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:.6em;font-size:.6em;line-height:1.2;min-width:0}
+.c-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
+.ico-inline{width:1.2em;height:1.2em;vertical-align:-.25em}
+.ico .f{fill:var(--icon-fill,none)}
+.ico-inline .f,.c-type .ico .f,.c-foot .ico .f{fill:none}
+.kw{font-weight:700}
+.card.back{display:grid;place-items:center}
+.card.back.rot{transform:rotate(180deg)}
+.c-flag{position:absolute;left:0;right:0;bottom:0;background:#d4142b;color:#fff;font:700 9px/1.6 system-ui,sans-serif;text-align:center;letter-spacing:.04em;font-style:normal}
+@media print{.c-flag{display:none}}
+
+
+.theme-neon{--paper:#080c1a;--ink:#e2f7ff;--muted:#8ea6bd;--accent:#3ef0ff;--accent-ink:#04121a;--line:rgba(62,240,255,.28);
+  --display:"Chakra Petch","Avenir Next Condensed","Noto Sans Arabic",sans-serif;--text:"IBM Plex Sans Condensed","Arial Narrow","Noto Sans Arabic","Noto Sans JP",sans-serif;--display-weight:700;
+  --c:#3ef0ff;--c-ink:#04121a;--c-soft:color-mix(in srgb,var(--c) 22%,#080c1a);--tip:rgba(62,240,255,.08);--kw:var(--accent);--table:#04060d;--table-ink:#e2f7ff}
+.theme-neon.card{font-family:var(--text);color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 62%),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a}
+.theme-neon.card.front{padding:calc(var(--k)*3.6mm) calc(var(--k)*3.7mm) calc(var(--k)*2.8mm)}
+.theme-neon.card.front::before{content:"";position:absolute;inset:calc(var(--k)*1.7mm);border:.28mm solid var(--c);clip-path:polygon(2.6mm 0,100% 0,100% calc(100% - 2.6mm),calc(100% - 2.6mm) 100%,0 100%,0 2.6mm);box-shadow:inset 0 0 1.6mm color-mix(in srgb,var(--c) 45%,transparent);pointer-events:none}
+.theme-neon.card.front::after{content:"";position:absolute;right:calc(var(--k)*1.7mm);top:calc(var(--k)*1.7mm + 9mm);width:.9mm;height:7mm;background:repeating-linear-gradient(var(--c) 0 .5mm,transparent .5mm 1.1mm);opacity:.8}
+.theme-neon .c-head{gap:.5em;min-height:2.4em}
+.theme-neon .c-title{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:calc(var(--ts,1)*1.38em);color:#f4fdff;text-shadow:0 0 .7mm color-mix(in srgb,var(--c) 80%,transparent)}
+.theme-neon .c-num b{font-family:var(--display);font-weight:700;font-size:1.45em}
+.theme-neon .c-num small{font-family:"IBM Plex Mono",monospace;font-size:.48em;letter-spacing:.08em}
+.theme-neon .c-cost{min-width:2.5em;height:2.6em;padding:0 .3em;background:var(--c);color:var(--c-ink);clip-path:polygon(.55em 0,100% 0,100% calc(100% - .55em),calc(100% - .55em) 100%,0 100%,0 .55em);box-shadow:0 0 2mm var(--c)}
+.theme-neon .c-value{min-width:2.5em;height:2.6em;padding:0 .3em;border:.28mm solid var(--c);color:var(--c);background:rgba(8,12,26,.6)}
+.theme-neon .c-art{margin:1.4mm 0 1.2mm;clip-path:polygon(2.6mm 0,100% 0,100% calc(100% - 2.6mm),calc(100% - 2.6mm) 100%,0 100%,0 2.6mm);background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 .3mm,transparent .3mm .9mm),radial-gradient(70% 70% at 50% 55%,var(--c-soft),#060914 78%);color:var(--c);--icon-fill:color-mix(in srgb,var(--c) 22%,transparent);border-top:.28mm solid var(--c);border-bottom:.28mm solid var(--c)}
+.theme-neon .c-art .art-bg{fill:none;stroke:var(--c);stroke-width:.45;opacity:.35}
+.theme-neon .c-art .art-icon{stroke-width:1;height:54%;filter:drop-shadow(0 0 .7mm var(--c))}
+.theme-neon .c-type{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--c);justify-content:flex-start;letter-spacing:.1em;font-size:.66em}
+.theme-neon .c-type::before{content:"//";opacity:.6}
+.theme-neon .c-type .c-suit::before{content:"· ";opacity:.6}
+.theme-neon .c-text{margin-top:.8mm}
+.theme-neon .c-rules{line-height:1.24}
+.theme-neon .kw{color:var(--c);font-weight:600;letter-spacing:.02em}
+.theme-neon .c-rules .ico-inline{color:var(--c)}
+.theme-neon .c-flavour{color:var(--muted);font-size:.94em;line-height:1.2;padding-inline-start:.6em;border-inline-start:.25mm solid var(--line)}
+.theme-neon .c-foot{margin-top:auto;padding-top:.8mm;font-family:"IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.theme-neon .c-foot .ico{color:var(--c)}
+.theme-neon.card.back{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 4.6mm,rgba(62,240,255,.08) 4.6mm 4.8mm),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,radial-gradient(circle at 50% 50%,#0f1834,#05070f 75%);color:#3ef0ff}
+.theme-neon .ne-back{display:flex;flex-direction:column;align-items:center;gap:3mm;width:80%}
+.theme-neon .ne-radar{width:66%;height:auto;filter:drop-shadow(0 0 1.2mm rgba(62,240,255,.6))}
+.theme-neon .ne-name{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.24em;font-size:calc(var(--k)*8.4pt);text-align:center;color:#f4fdff;text-shadow:0 0 1mm #3ef0ff,0 0 2.4mm #ff4fd8;max-width:100%;overflow-wrap:break-word}
+.theme-neon .pg{background:linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a;color:var(--ink)}
+.theme-neon .pg h2{text-transform:uppercase;letter-spacing:.04em;text-shadow:0 0 1mm rgba(62,240,255,.6)}
+.theme-neon .pg h3{color:#ff8be6}
+.theme-neon .pg-cover{background:radial-gradient(90% 55% at 50% 100%,rgba(255,79,216,.25),transparent 70%),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a}
+.theme-neon .pg-cover .cv-name{text-transform:uppercase;letter-spacing:.05em;color:#f4fdff;text-shadow:0 0 1.4mm #3ef0ff,0 0 3mm #ff4fd8}
+.theme-neon .bx-front{background:radial-gradient(120% 60% at 50% 0%,rgba(62,240,255,.25),transparent 62%),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a;box-shadow:inset 0 0 0 1.4mm #080c1a,inset 0 0 0 1.7mm #3ef0ff}
+.theme-neon .bx-front .bx-name{text-transform:uppercase;letter-spacing:.06em;text-shadow:0 0 1mm #3ef0ff}
+.theme-neon .bx-side,.theme-neon .bx-lid{background:#0d1530;color:#3ef0ff}
+
+
+.book .flow{display:none}
+.book .measure{position:absolute;left:-10000px;top:0;visibility:hidden}
+.pg{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--text);
+  font-size:9.6pt;line-height:1.42;display:flex;flex-direction:column;padding:13mm 12mm 0}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.pg-num{flex:none;height:11mm;display:flex;align-items:center;justify-content:center;font-size:8pt;font-family:var(--display);color:var(--muted)}
+.pg-body>.blk+.blk{margin-top:.62em}
+.pg-body>.blk.keep:not(:first-child){margin-top:1.15em}
+.pg h2{font-family:var(--display);font-weight:var(--display-weight,700);font-size:1.75em;line-height:1.08;color:var(--accent)}
+.pg h3{font-family:var(--display);font-weight:var(--display-weight,700);font-size:1.18em;line-height:1.15}
+.pg ul,.pg ol{padding-inline-start:1.25em}
+.pg li+li{margin-top:.22em}
+.pg li::marker{color:var(--accent)}
+.pg .tip{border-inline-start:.9mm solid var(--accent);padding:.55em .85em;background:var(--tip,rgba(0,0,0,.05))}
+.pg .kw{color:var(--kw,var(--accent))}
+.pg .ico-inline{color:var(--accent)}
+.deck-list{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.deck-list td{padding:.32em 0;border-bottom:.2mm solid var(--line)}
+.deck-list td:last-child{text-align:end;font-weight:700}
+.deck-list tr.sum td{border-bottom:0;padding-top:.6em;font-family:var(--display);font-size:1.1em}
+.pg-cover{padding:13mm 11mm 12mm;justify-content:space-between;text-align:center;align-items:center}
+.cv-name{font-family:var(--display);font-weight:var(--display-weight,700);font-size:31pt;line-height:.98;max-width:100%;overflow-wrap:break-word}
+.cv-tag{font-size:10.5pt;line-height:1.35;max-width:96mm;margin:3mm auto 0;color:var(--muted)}
+.cv-fan{position:relative;width:100%;height:var(--fan-h)}
+.cv-fan .card{left:50%;bottom:0;top:auto;margin-left:calc(var(--cw) / -2);transform-origin:50% 92%;border-radius:2.5mm;box-shadow:0 .6mm 2mm rgba(0,0,0,.25)}
+.cv-fan .card:nth-child(1){transform:translateY(calc(var(--ch) * (1 - var(--fan)) / 2)) rotate(-11deg) translateX(-16mm) scale(var(--fan))}
+.cv-fan .card:nth-child(2){transform:translateY(calc(var(--ch) * (1 - var(--fan)) / 2 - 2mm)) scale(var(--fan));z-index:2}
+.cv-fan .card:nth-child(3){transform:translateY(calc(var(--ch) * (1 - var(--fan)) / 2)) rotate(11deg) translateX(16mm) scale(var(--fan))}
+.cv-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:2mm 6mm;font-size:9pt}
+.cv-meta span{display:inline-flex;align-items:center;gap:1.4mm}
+.cv-meta .ico{width:1.3em;height:1.3em;color:var(--accent)}
+.pg-back{justify-content:center;align-items:center;text-align:center;gap:6mm;padding:14mm}
+.pg-back .card{position:relative;border-radius:2.5mm;transform:scale(var(--fan));margin:calc(var(--ch) * (var(--fan) - 1) / 2) 0}
+.bk-name{font-family:var(--display);font-weight:var(--display-weight,700);font-size:15pt}
+.bk-small{font-size:8.5pt;color:var(--muted);max-width:90mm}
+.sheets-book{display:flex;flex-direction:column;align-items:center;gap:34px;padding:28px 16px 64px}
+.bsheet{position:relative;flex:none;display:flex;width:var(--bw);height:var(--bh);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.bsheet .fold{position:absolute;left:50%;width:0;height:5mm;border-left:.25mm dashed #8b8f88}
+.bsheet .fold.t{top:0}.bsheet .fold.b{bottom:0}
+.bsheet-cap{position:absolute;left:0;top:-22px;font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#4d524c}
+.reading{display:none;flex-wrap:wrap;gap:22px;justify-content:center;padding:28px 16px 64px}
+.reading .pg{box-shadow:0 1px 3px rgba(0,0,0,.12),0 12px 30px rgba(0,0,0,.16)}
+.book.show-reading .reading{display:flex}
+.book.show-reading .sheets-book{display:none}
+.bar .ghost{background:transparent;color:#eceee9;border:1px solid #5d625c;margin-inline-start:0}
+@media screen and (max-width:860px){.sheets-book{zoom:.4}.reading{zoom:.5}}
+@media print{
+  .reading{display:none!important}
+  .sheets-book{display:block!important;padding:0}
+  .bsheet{box-shadow:none;break-after:page}
+  .bsheet:last-child{break-after:auto}
+  .bsheet-cap{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar"><b dir="auto">Drift Ledger</b><span>Rules booklet · Half Letter · <span data-book-info></span></span><span>Print two-sided on landscape US Letter, flip on short edge. Fold the stack in half and staple on the fold.</span><button type="button" class="ghost" data-reading aria-pressed="false">Show pages in reading order</button><button type="button" data-print>Print</button></header>
+<main class="book theme-neon">
+<div class="flow" aria-hidden="true"><section class="pg pg-cover" style="--fan:0.62;--fan-h:69mm"><div><h1 class="cv-name" dir="auto">Drift Ledger</h1><p class="cv-tag" dir="auto">Haul cargo between four stations, dodge the tariffs, and close the richest ledger in the belt.</p></div><div class="cv-fan"><div class="card front theme-neon t-cargo" style="--c:#3ef0ff;--c-ink:#16130f" data-title="Ice Cores"><header class="c-head"><span class="c-num c-cost"><b dir="auto">2</b><small dir="auto">buy</small></span><h3 class="c-title" dir="auto">Ice Cores</h3><span class="c-num c-value"><b dir="auto">4</b><small dir="auto">sell</small></span></header><div class="c-art"><svg class="art-bg" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><circle cx="85.61" cy="36.89" r="18.67"/><rect x="8.2" y="29.86" width="43" height="43" transform="rotate(37.82 29.7 51.36)"/><rect x="20.83" y="18.73" width="18.04" height="18.04" transform="rotate(38.18 29.85 27.75)"/></svg><svg class="ico art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.6 4l2.4 2 2.4-2M9.6 20l2.4-2 2.4 2"/></svg></div><p class="c-type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="2.2"/><ellipse class="f" cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle class="f" cx="19.5" cy="7.6" r="1.2"/></svg><span dir="auto">Cargo</span><span class="c-suit" dir="auto">Kessel Ring</span></p><div class="c-text"><div class="c-fit"><p class="c-rules" dir="auto">Worth 1 more when you <strong><b class="kw">Sell</b></strong> at Ember Gate.</p><p class="c-flavour" dir="auto">Mined at dawn, melting by noon.</p></div></div><footer class="c-foot"><span dir="auto">Drift Ledger</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.6 4l2.4 2 2.4-2M9.6 20l2.4-2 2.4 2"/></svg></footer></div><div class="card front theme-neon t-contract" style="--c:#ffc23d;--c-ink:#16130f" data-title="Halo Run"><header class="c-head"><h3 class="c-title" dir="auto">Halo Run</h3><span class="c-num c-value"><b dir="auto">12</b><small dir="auto">credits</small></span></header><div class="c-art"><svg class="art-bg" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><circle cx="88.53" cy="58.59" r="15.94"/><circle cx="88.51" cy="39.2" r="19.32"/><circle cx="31.21" cy="41.49" r="17.39"/></svg><svg class="ico art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="f" x="3" y="6" width="18" height="12" rx="1"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></div><p class="c-type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M10.3 2.5h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.6.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.6-.5v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle class="f" cx="12" cy="12" r="3.2"/></svg><span dir="auto">Contract</span><span class="c-suit" dir="auto">Halo Yard</span></p><div class="c-text"><div class="c-fit"><p class="c-rules" dir="auto">Deliver any three cargo to Halo Yard in one <strong><b class="kw">Dock</b></strong>.</p></div></div><footer class="c-foot"><span dir="auto">Drift Ledger</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="f" x="3" y="6" width="18" height="12" rx="1"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></footer></div><div class="card front theme-neon t-event" style="--c:#ff6b5e;--c-ink:#16130f" data-title="Solar Squall"><header class="c-head"><h3 class="c-title" dir="auto">Solar Squall</h3></header><div class="c-art"><svg class="art-bg" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="35.63" y="5.22" width="33.79" height="33.79" transform="rotate(52.74 52.53 22.12)"/><circle cx="53.68" cy="28.89" r="21.8"/><polygon points="74.41,47.37 88.09,71.58 60.72,71.58" transform="rotate(19.39 74.41 61.05)"/></svg><svg class="ico art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></div><p class="c-type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><span dir="auto">Event</span></p><div class="c-text"><div class="c-fit"><p class="c-rules" dir="auto">Every ship in deep space loses one fuel. Ships at a station are safe.</p><p class="c-flavour" dir="auto">The sensors say nothing until the hull says everything.</p></div></div><footer class="c-foot"><span dir="auto">Drift Ledger</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></footer></div></div><p class="cv-meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle class="f" cx="16.5" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 4.5 2.4 4.5 5.3"/></svg><span dir="auto">Players 2–4</span></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span dir="auto">Age 12+</span></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span dir="auto">45 min</span></span></p></section><div class="blk keep"><h2 dir="auto">In the deck</h2></div><div class="blk"><table class="deck-list"><tbody><tr><td dir="auto">Cargo</td><td>19</td></tr><tr><td dir="auto">Contract</td><td>6</td></tr><tr><td dir="auto">Event</td><td>7</td></tr><tr><td dir="auto">Upgrade</td><td>6</td></tr><tr class="sum"><td dir="auto">Total</td><td>38 cards</td></tr></tbody></table></div><div class="blk keep"><h2 dir="auto">The belt</h2></div><div class="blk"><p dir="auto">Four stations hang in a ring around a dim star. Each one wants what the others make. You fly a small hauler, buy low, <strong><b class="kw">Sell</b></strong> high, and keep a ledger of credits. The richest ledger after eight rounds wins.</p></div><div class="blk keep"><h2 dir="auto">Set up</h2></div><div class="blk"><ol><li dir="auto">Place the four station boards (or four index cards) in a ring.</li><li dir="auto">Shuffle the Event cards into their own deck.</li><li dir="auto">Shuffle Cargo, Contracts and Upgrades together into the Market deck. Lay out five cards face up.</li><li dir="auto">Each player starts at a station of their choice with 10 credits and 4 fuel.</li></ol></div><div class="blk keep"><h2 dir="auto">A round</h2></div><div class="blk"><p dir="auto">Each player takes a turn. Then flip one Event card and resolve it for everyone.</p></div><div class="blk keep"><h3 dir="auto">Your turn</h3></div><div class="blk"><p dir="auto">Take up to three actions:</p></div><div class="blk"><ul><li dir="auto"><strong><b class="kw">Jump</b></strong>: spend one fuel to move to a station next to yours.</li><li dir="auto"><strong><b class="kw">Dock</b></strong>: buy cargo from the market for its buy price, or deliver a contract.</li><li dir="auto"><strong><b class="kw">Sell</b></strong>: discard cargo for its <b class="kw">sell</b> price in credits.</li><li dir="auto"><strong><b class="kw">Scan</b></strong>: look at the top Event card.</li><li dir="auto"><strong>Refuel</strong>: pay 2 credits for one fuel.</li></ul></div><div class="blk"><aside class="tip" dir="auto">Cargo sells for its full value only at a station of a different colour. At its own station it sells for half, rounded down.</aside></div><div class="blk keep"><h2 dir="auto">Tariffs</h2></div><div class="blk"><p dir="auto">Some Events charge a <strong><b class="kw">Tariff</b></strong>. Pay it from your ledger. If you cannot pay, discard one cargo instead.</p></div><div class="blk keep"><h2 dir="auto">Contracts</h2></div><div class="blk"><p dir="auto">A contract shows a job. Complete it during your turn to bank its credits. Each contract scores once.</p></div><div class="blk keep"><h2 dir="auto">End of the game</h2></div><div class="blk"><p dir="auto">After the eighth Event, add your credits and the value of completed contracts. Unsold cargo scores nothing. The highest ledger wins; on a tie, the player with more fuel left wins.</p></div><section class="pg pg-back" style="--fan:0.8"><div class="card back theme-neon"><div class="ne-back"><svg class="ne-radar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width=".8"/><circle cx="50" cy="50" r="34" stroke-width=".5" opacity=".7"/><circle cx="50" cy="50" r="22" stroke-width=".5" opacity=".7"/><path d="M50 2v96M2 50h96" stroke-width=".35" opacity=".6"/><path d="M50 50L82 18" stroke-width="1.4"/></g><path d="M50 50L82 18A46 46 0 0 1 96 50z" fill="currentColor" opacity=".18"/><circle cx="67" cy="38" r="2.2" fill="#ff4fd8"/><circle cx="31" cy="64" r="1.6" fill="#ff4fd8"/><circle cx="50" cy="50" r="2.4" fill="currentColor"/></svg><p class="ne-name" dir="auto">Drift Ledger</p></div></div><p class="bk-name" dir="auto">Drift Ledger</p><p class="bk-small" dir="auto">A print-and-play card game · Design: Ines Okafor-Lind</p></section></div>
+<div class="measure" aria-hidden="true"></div>
+<div class="sheets-book"></div>
+<div class="reading"></div>
+</main>
+<script>(function(){var MIN=6;function over(b,c){return c.scrollHeight>b.clientHeight+1}
+function fitCard(card){var t=card.querySelector('.c-title'),ts=1;card.style.setProperty('--ts','1');
+if(t){t.classList.remove('wrap');while(t.scrollWidth>t.clientWidth+1&&ts>0.62){ts=Math.round((ts-0.04)*100)/100;card.style.setProperty('--ts',String(ts));}if(t.scrollWidth>t.clientWidth+1)t.classList.add('wrap');}
+var b=card.querySelector('.c-text'),c=card.querySelector('.c-fit'),ok=true;
+if(b&&c){card.style.setProperty('--scale','1');var base=parseFloat(getComputedStyle(c).fontSize)*0.75,s=1;
+while(over(b,c)&&base*(s-0.04)>=MIN-0.001){s=Math.round((s-0.04)*100)/100;card.style.setProperty('--scale',String(s));}
+card.setAttribute('data-pt',String(Math.round(base*s*10)/10));ok=!over(b,c);}
+var f=card.querySelector('.c-flag');if(f)f.remove();card.classList.toggle('c-overflow',!ok);
+if(!ok){var i=document.createElement('i');i.className='c-flag';i.textContent='Text too long';card.appendChild(i);}return ok;}
+function fit(){var bad=[],min=99;document.querySelectorAll('.card.front').forEach(function(card){if(!fitCard(card)){var n=card.getAttribute('data-title');if(bad.indexOf(n)<0)bad.push(n);}
+var p=parseFloat(card.getAttribute('data-pt')||'99');if(p<min)min=p;});var d=document.documentElement;
+d.setAttribute('data-fit',bad.length?'overflow':'ok');d.setAttribute('data-min-pt',String(min));
+var l=document.querySelector('[data-overflow]');if(l){l.textContent=bad.length?'Text too long on: '+bad.join(', '):'';l.hidden=!bad.length;}}
+window.cardgameFit=fit;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);
+var p=document.querySelector('[data-print]');if(p)p.addEventListener('click',function(){print()});})();
+(function(){var ORDER=function bookletOrder(pageCount) {
+  const n = Math.max(4, Math.ceil(pageCount / 4) * 4);
+  const sheets = [];
+  for (let s = 0; s < n / 4; s++) {
+    sheets.push({ outside: [n - 2 * s, 2 * s + 1], inside: [2 * s + 2, n - 2 * s - 1] });
+  }
+  return { pages: n, sheets };
+};
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function page(){var p=el('section','pg pg-text');p.appendChild(el('div','pg-body'));p.appendChild(el('footer','pg-num'));return p}
+function over(b){return b.scrollHeight>b.clientHeight+1}
+function layout(){var book=document.querySelector('.book');if(!book)return;var flow=book.querySelector('.flow'),measure=book.querySelector('.measure');measure.innerHTML='';
+var rtl=document.documentElement.dir==='rtl';var pages=[flow.querySelector('.pg-cover').cloneNode(true)];var cur=page();measure.appendChild(cur);
+[].slice.call(flow.children).filter(function(n){return n.classList.contains('blk')}).forEach(function(b){var node=b.cloneNode(true),body=cur.querySelector('.pg-body');body.appendChild(node);
+if(over(body)&&body.children.length>1){body.removeChild(node);var carry=null,last=body.lastElementChild;if(last&&last.classList.contains('keep')&&body.children.length>1){body.removeChild(last);carry=last;}
+pages.push(cur);cur=page();measure.appendChild(cur);var nb=cur.querySelector('.pg-body');if(carry)nb.appendChild(carry);nb.appendChild(node);}});
+pages.push(cur);var bad=0;pages.forEach(function(p){var b=p.querySelector('.pg-body');if(b&&over(b))bad++;});
+var back=flow.querySelector('.pg-back').cloneNode(true);var o=ORDER(pages.length+1);while(pages.length+1<o.pages)pages.push(el('section','pg pg-blank'));pages.push(back);
+pages.forEach(function(p,i){var n=p.querySelector('.pg-num');if(n)n.textContent=String(i+1);});
+var out=book.querySelector('.sheets-book'),read=book.querySelector('.reading');out.innerHTML='';read.innerHTML='';
+o.sheets.forEach(function(s,k){[['outside',s.outside],['inside',s.inside]].forEach(function(side){var sh=el('section','bsheet');sh.setAttribute('data-side',side[0]);
+var cap=el('p','bsheet-cap');cap.textContent='Sheet '+(k+1)+' of '+o.sheets.length+' · '+side[0]+' · pages '+side[1][0]+' and '+side[1][1];sh.appendChild(cap);
+var pair=rtl?[side[1][1],side[1][0]]:side[1];pair.forEach(function(n){sh.appendChild(pages[n-1].cloneNode(true))});
+sh.appendChild(el('i','fold t'));sh.appendChild(el('i','fold b'));out.appendChild(sh);});});
+pages.forEach(function(p){read.appendChild(p)});measure.innerHTML='';
+if(window.cardgameFit)window.cardgameFit();var d=document.documentElement;var cardsOk=d.getAttribute('data-fit')!=='overflow';
+d.setAttribute('data-pages',String(o.sheets.length*2));d.setAttribute('data-book-pages',String(o.pages));d.setAttribute('data-fit',bad||!cardsOk?'overflow':'ok');
+var info=document.querySelector('[data-book-info]');if(info)info.textContent=o.pages+' pages on '+o.sheets.length+' sheet'+(o.sheets.length===1?'':'s')+(bad?' · '+bad+' page'+(bad===1?'':'s')+' overflow':'');}
+window.cardgameLayout=layout;layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);addEventListener('load',layout);
+var t=document.querySelector('[data-reading]');if(t)t.addEventListener('click',function(){var b=document.querySelector('.book');var on=b.classList.toggle('show-reading');t.textContent=on?'Show print sheets':'Show pages in reading order';t.setAttribute('aria-pressed',String(on));});})();</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/cardgame-md.schema.json",
+  "name": "Drift Ledger",
+  "tagline": "Haul cargo between four stations, dodge the tariffs, and close the richest ledger in the belt.",
+  "designer": "Ines Okafor-Lind",
+  "players": "2–4",
+  "age": "12+",
+  "time": "45 min",
+  "lang": "en",
+  "theme": "neon",
+  "size": "poker",
+  "paper": "letter",
+  "duplex": "short",
+  "keywords": ["Jump", "Dock", "Sell", "Tariff", "Scan"],
+  "suits": [
+    { "id": "kessel", "label": "Kessel Ring", "colour": "#3ef0ff", "icon": "orbit" },
+    { "id": "vantor", "label": "Vantor Deep", "colour": "#ff4fd8", "icon": "planet" },
+    { "id": "halo", "label": "Halo Yard", "colour": "#ffc23d", "icon": "gear" },
+    { "id": "ember", "label": "Ember Gate", "colour": "#7cff6b", "icon": "comet" }
+  ],
+  "types": [
+    { "id": "cargo", "label": "Cargo", "icon": "crate", "costLabel": "buy", "valueLabel": "sell" },
+    { "id": "contract", "label": "Contract", "icon": "letter", "valueLabel": "credits" },
+    { "id": "event", "label": "Event", "colour": "#ff6b5e", "icon": "bolt", "show": ["art", "type", "rules", "flavour", "foot"] },
+    { "id": "upgrade", "label": "Upgrade", "colour": "#b69bff", "icon": "rocket", "costLabel": "cost" }
+  ],
+  "cards": [
+    { "title": "Ice Cores", "type": "cargo", "suit": "kessel", "icon": "snowflake", "cost": 2, "value": 4, "quantity": 3, "rules": "Worth 1 more when you **Sell** at Ember Gate.", "flavour": "Mined at dawn, melting by noon." },
+    { "title": "Spore Crates", "type": "cargo", "suit": "vantor", "icon": "mushroom", "cost": 3, "value": 6, "quantity": 3, "rules": "Each **Jump** with this aboard costs one extra fuel." },
+    { "title": "Gear Lattice", "type": "cargo", "suit": "halo", "icon": "gear", "cost": 4, "value": 7, "quantity": 3, "rules": "Ignore the first **Tariff** on this cargo." },
+    { "title": "Ember Glass", "type": "cargo", "suit": "ember", "icon": "diamond", "cost": 5, "value": 9, "quantity": 2, "rules": "Fragile. Discard it if you draw an Event while it is aboard." },
+    { "title": "Signal Seeds", "type": "cargo", "suit": "kessel", "icon": "signal", "cost": 1, "value": 2, "quantity": 4 },
+    { "title": "Deep Brine", "type": "cargo", "suit": "vantor", "icon": "drop", "cost": 2, "value": 3, "quantity": 4 },
+    { "title": "Halo Run", "type": "contract", "suit": "halo", "icon": "letter", "value": 12, "quantity": 2, "rules": "Deliver any three cargo to Halo Yard in one **Dock**." },
+    { "title": "Gate Charter", "type": "contract", "suit": "ember", "icon": "key", "value": 10, "quantity": 2, "rules": "**Dock** at Ember Gate with no Event in your log this round." },
+    { "title": "Ring Survey", "type": "contract", "suit": "kessel", "icon": "magnifier", "value": 8, "quantity": 2, "rules": "**Scan** two stations in one turn." },
+    { "title": "Solar Squall", "type": "event", "icon": "sun", "quantity": 3, "rules": "Every ship in deep space loses one fuel. Ships at a station are safe.", "flavour": "The sensors say nothing until the hull says everything." },
+    { "title": "Customs Sweep", "type": "event", "icon": "shield", "quantity": 2, "rules": "Each player pays a **Tariff** of 1 credit for every cargo aboard." },
+    { "title": "Market Boom", "type": "event", "icon": "coin", "quantity": 2, "rules": "Until the end of the round, every **Sell** pays 2 more." },
+    { "title": "Fold Drive", "type": "upgrade", "icon": "rocket", "cost": 6, "quantity": 2, "rules": "Once per turn, **Jump** to any station for one fuel." },
+    { "title": "Cold Hold", "type": "upgrade", "icon": "crate", "cost": 4, "quantity": 2, "rules": "Carry two more cargo. Ice Cores never spoil." },
+    { "title": "Long Array", "type": "upgrade", "icon": "signal", "cost": 3, "quantity": 2, "rules": "**Scan** costs nothing. Look at the top two Event cards and put them back in any order." }
+  ],
+  "rules": "# The belt\nFour stations hang in a ring around a dim star. Each one wants what the others make. You fly a small hauler, buy low, **Sell** high, and keep a ledger of credits. The richest ledger after eight rounds wins.\n\n# Set up\n1. Place the four station boards (or four index cards) in a ring.\n2. Shuffle the Event cards into their own deck.\n3. Shuffle Cargo, Contracts and Upgrades together into the Market deck. Lay out five cards face up.\n4. Each player starts at a station of their choice with 10 credits and 4 fuel.\n\n# A round\nEach player takes a turn. Then flip one Event card and resolve it for everyone.\n\n## Your turn\nTake up to three actions:\n- **Jump**: spend one fuel to move to a station next to yours.\n- **Dock**: buy cargo from the market for its buy price, or deliver a contract.\n- **Sell**: discard cargo for its sell price in credits.\n- **Scan**: look at the top Event card.\n- **Refuel**: pay 2 credits for one fuel.\n\n> Cargo sells for its full value only at a station of a different colour. At its own station it sells for half, rounded down.\n\n# Tariffs\nSome Events charge a **Tariff**. Pay it from your ledger. If you cannot pay, discard one cargo instead.\n\n# Contracts\nA contract shows a job. Complete it during your turn to bank its credits. Each contract scores once.\n\n# End of the game\nAfter the eighth Event, add your credits and the value of completed contracts. Unsold cargo scores nothing. The highest ledger wins; on a tie, the player with more fuel left wins.",
+  "table": { "hand": 5 }
+}

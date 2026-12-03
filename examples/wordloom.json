@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/cardgame-md.schema.json",
+  "name": "Wordloom",
+  "tagline": "Weave words from coloured threads. Long words score, one-colour words score double.",
+  "designer": "Mira Castellanos",
+  "players": "2–5",
+  "age": "8+",
+  "time": "20 min",
+  "lang": "en",
+  "theme": "abstract",
+  "size": "mini",
+  "paper": "a4",
+  "keywords": ["Weave", "Knot", "Unravel", "Thread"],
+  "suits": [
+    { "id": "indigo", "label": "Indigo", "colour": "#2a44ff", "icon": "circle" },
+    { "id": "saffron", "label": "Saffron", "colour": "#ffb21f", "icon": "triangle" },
+    { "id": "moss", "label": "Moss", "colour": "#1f9d6b", "icon": "square" }
+  ],
+  "types": [
+    { "id": "letter", "label": "Letter", "titleArt": true, "valueLabel": "pts", "show": ["value", "art", "type"] },
+    { "id": "loom", "label": "Loom", "colour": "#111214", "icon": "spiral", "show": ["art", "type", "rules"] }
+  ],
+  "cardsCsv": "wordloom-cards.csv",
+  "rules": "# How it works\nEvery letter card has a colour thread: Indigo, Saffron or Moss. You build words in front of you, one card at a time. A word scores the sum of its letters. A word made of one colour only scores double.\n\n# Set up\nShuffle all cards. Deal seven to each player. Turn the top card face up to start the discard pile.\n\n# Your turn\n1. Draw one card, from the deck or the top of the discard pile.\n2. **Weave**: lay down a new word of three or more letters, or add letters to one of your own words.\n3. Discard one card.\n\n> A word must be a real word in the language you play in. Agree on a dictionary before you start.\n\n# Loom cards\nLoom cards change the rules for one turn. Play them before you **Weave**. They score nothing.\n\n# End of the round\nThe round ends when one player has no cards left. Every card still in a hand scores minus its points. Play three rounds and add up.",
+  "table": { "hand": 7 }
+}

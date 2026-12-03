@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/cardgame-md.schema.json",
+  "name": "The Fourth Hour",
+  "tagline": "A painting left the Varga Gallery between eight and midnight. Find the minute it vanished.",
+  "designer": "Theo Marchetti",
+  "players": "3–5",
+  "age": "12+",
+  "time": "25 min",
+  "lang": "en",
+  "theme": "noir",
+  "size": "tarot",
+  "paper": "a4",
+  "duplex": "long",
+  "keywords": ["Ask", "Alibi", "Reveal", "Accuse", "Hold"],
+  "types": [
+    { "id": "hour", "label": "Hour", "colour": "#b3121c", "icon": "clock", "costLabel": "file", "show": ["cost", "art", "type", "flavour", "foot"] },
+    { "id": "witness", "label": "Witness", "colour": "#2c4a6b", "icon": "eye", "show": ["art", "type", "rules", "flavour", "foot"] },
+    { "id": "clue", "label": "Clue", "colour": "#6b5a2c", "icon": "magnifier", "show": ["art", "type", "rules", "flavour", "foot"] }
+  ],
+  "cards": [
+    { "title": "8:00 pm", "type": "hour", "cost": "H1", "icon": "door", "flavour": "The doors open. Coats, umbrellas, a cello case nobody checks." },
+    { "title": "8:40 pm", "type": "hour", "cost": "H2", "icon": "bell", "flavour": "The curator rings for silence. Nobody is silent." },
+    { "title": "9:20 pm", "type": "hour", "cost": "H3", "icon": "candle", "flavour": "A fuse goes in the east wing. Eleven seconds of dark." },
+    { "title": "10:00 pm", "type": "hour", "cost": "H4", "icon": "letter", "flavour": "A courier asks for a signature that is never given." },
+    { "title": "10:40 pm", "type": "hour", "cost": "H5", "icon": "hat", "flavour": "Someone leaves by the kitchen. Someone else arrives." },
+    { "title": "11:20 pm", "type": "hour", "cost": "H6", "icon": "footprint", "flavour": "Wet footprints on the marble, going the wrong way." },
+    { "title": "Midnight", "type": "hour", "cost": "H7", "icon": "moon", "flavour": "The guard counts the frames. He counts twice." },
+    { "title": "The Night Guard", "type": "witness", "icon": "lock", "rules": "**Ask** one player: \"Do you **Hold** an hour before ten?\" They must answer yes or no.", "flavour": "He saw everything, he says, except the part that matters." },
+    { "title": "The Cellist", "type": "witness", "icon": "bell", "rules": "Name two hours. The player to your left must **Reveal** one of them if they hold it.", "flavour": "She played through the dark without missing a note." },
+    { "title": "The Courier", "type": "witness", "icon": "letter", "rules": "Every player passes one card to the left, face down. Then you **Ask** any question.", "flavour": "No signature, no delivery. No delivery, no alibi." },
+    { "title": "The Curator", "type": "witness", "icon": "key", "rules": "Look at one card in any player's hand. Do not say what you saw.", "flavour": "She knows every frame by its weight." },
+    { "title": "A Torn Ticket", "type": "clue", "icon": "magnifier", "rules": "Every player with an hour after ten must say so. They do not say which.", "quantity": 2 },
+    { "title": "Cold Coffee", "type": "clue", "icon": "clock", "rules": "Choose a player. They give you an **Alibi**: one hour card they hold, shown only to you.", "quantity": 2 },
+    { "title": "A Broken Fuse", "type": "clue", "icon": "bolt", "rules": "Swap one card from your hand with a random card from another player.", "quantity": 2 },
+    { "title": "The Empty Frame", "type": "clue", "icon": "square", "rules": "Play only as your last card. You may **Accuse** twice this game instead of once." }
+  ],
+  "rules": "# The case\nAt some minute between eight and midnight, a small painting left the Varga Gallery. Seven Hour cards mark the evening. One of them is the moment of the theft. Find it first.\n\n# Set up\n1. Shuffle the seven Hour cards. Without looking, put one face down under the case file. That is the hidden hour.\n2. Shuffle the other Hour cards with the Witness and Clue cards.\n3. Deal them all out. Some players may hold one card more; that is fine.\n\n# Your turn\nPlay one Witness or Clue card from your hand and do what it says. Then the player on your left takes a turn.\n\n## Ask\nWhen a card lets you **Ask**, put one yes-or-no question about hours to one player. They must answer truthfully. They never show a card unless a card says so.\n\n> Keep notes. A plain sheet with seven rows, one per hour, is all you need.\n\n# Accuse\nOnce per game, at the start of your turn, you may **Accuse**: name one hour, then look at the hidden card alone.\n- If you are right, show it. You win.\n- If you are wrong, put it back. You keep playing, but you may not **Accuse** again.\n\n# When the cards run out\nIf no one has named the hour when the last card is played, every player who has not accused writes down a guess. Reveal the hidden card. Everyone who guessed right shares the win.",
+  "box": { "thickness": 0.32 },
+  "table": { "hand": 4 }
+}

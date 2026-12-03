@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cardgame-md · Describe your card game, get a print-and-play deck</title>
+<meta name="description" content="Describe your card game, get a print-and-play deck with backs, rules and a box to fold. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/cardgame-md/">
+<meta name="theme-color" content="#1d4a3c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cardgame-md: print-and-play card games from a description">
+<meta property="og:description" content="Describe your card game, get a print-and-play deck with backs, rules and a box to fold.">
+<meta property="og:url" content="https://isatimur.github.io/cardgame-md/">
+<meta property="og:image" content="https://isatimur.github.io/cardgame-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="cardgame-md: real cards in five themes on a green cutting mat.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Hanken+Grotesk:ital,wght@0,400;0,600;1,400&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="cardgame-md home"><span class="mark" aria-hidden="true"></span>cardgame-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/cardgame-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero mat">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Describe · check · print · cut · play</p>
+        <h1>Describe your card game. Get a deck you can print tonight.</h1>
+        <p class="lede">Tell your coding agent about your game. It writes the cards, checks them, and hands you card sheets with matching backs, a rules booklet, a box to fold and a table to playtest on.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/hedgerow-keepers-table.html">Deal a hand</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Real cards rendered by cardgame-md">
+        <a class="hcard h1" href="examples/the-fourth-hour-cards.html"><img src="shots/card-noir.png" width="532" height="908" alt="Noir theme card: 8:00 pm, a door drawn in white on venetian-blind stripes, a red H1 stamp"></a>
+        <a class="hcard h2" href="examples/drift-ledger-cards.html"><img src="shots/card-neon.png" width="478" height="666" alt="Neon theme card: Ice Cores, a glowing cyan snowflake, buy 2 and sell 4"></a>
+        <a class="hcard h3" href="examples/hedgerow-keepers-cards.html"><img src="shots/card-parchment.png" width="478" height="666" alt="Parchment theme card: Foxglove Spire with a green wax-seal cost and a flower"></a>
+        <span class="crop c1" aria-hidden="true"></span><span class="crop c2" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+  </section>
+
+  <section id="how" class="paper" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Three steps from idea to table.</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <h3>Describe</h3>
+          <p>Tell your agent the game: card types, the cards, how many of each, and the rules. Big decks can come as a spreadsheet.</p>
+          <pre class="snip"><code>{ "title": "Moon Daisy", "type": "plant",
+  "cost": 1, "value": 2, "quantity": 4,
+  "rules": "Ignores the first **Frost**." }</code></pre>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3>Check</h3>
+          <p>The skill counts the deck, catches duplicate titles, and flags any card whose text will not fit.</p>
+          <pre class="snip"><code>ok: hedgerow-keepers.json is valid
+  41 cards (19 Plant, 12 Weather,
+  5 Visitor, 5 Blight)
+  9 per sheet: 5 sheets, 10 pages</code></pre>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3>Print and play</h3>
+          <p>Print two-sided, cut on the marks, fold the box. Or deal a hand on screen first.</p>
+          <a class="thumb" href="examples/hedgerow-keepers-cards.html"><img src="shots/sheet.jpg" width="1191" height="1686" loading="lazy" alt="An A4 sheet of nine Hedgerow Keepers cards with cut marks at every edge"></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mat kit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <p class="kicker">What you get</p>
+      <h2 id="kit-title">Four files. One whole game.</h2>
+      <div class="kit-grid">
+        <div class="kit-col">
+        <figure class="k-sheet">
+          <a href="examples/hedgerow-keepers-cards.html"><img src="shots/sheet-back.jpg" width="1191" height="1685" loading="lazy" alt="The back sheet: nine oxblood backs with a gold lattice and a compass rose"></a>
+          <figcaption><b>Card sheets</b> Poker cards nine to a page, with cut marks. Backs print on the reverse, long or short edge, each one behind its own card.</figcaption>
+        </figure>
+        <figure class="k-table">
+          <a href="examples/hedgerow-keepers-table.html"><img src="shots/table.jpg" width="1280" height="760" loading="lazy" alt="The play table page: a draw pile, a discard pile and a dealt hand of four cards"></a>
+          <figcaption><b>Play table</b> A web page that shuffles and deals a hand, for playtesting before you print.</figcaption>
+        </figure>
+        </div>
+        <div class="kit-col">
+        <figure class="k-rules">
+          <a href="examples/hedgerow-keepers-rules.html"><img src="shots/rules.jpg" width="1686" height="1191" loading="lazy" alt="Inside spread of the rules booklet: a deck contents table and numbered set-up steps"></a>
+          <figcaption><b>Rules booklet</b> A cover, the deck contents and your rules, folded to A5 and stapled.</figcaption>
+        </figure>
+        <figure class="k-box">
+          <a href="examples/hedgerow-keepers-box.html"><img src="shots/box.jpg" width="1191" height="1686" loading="lazy" alt="A tuck box net with a thumb notch, fold lines and hatched glue flaps"></a>
+          <figcaption><b>Tuck box</b> Sized to your deck: depth is cards × 0.32 mm + 2 mm.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="paper" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker">Themes</p>
+      <h2 id="themes-title">Five looks, each with its own type.</h2>
+      <p class="section-lede">Every card here is real output. Open a theme to see the full game.</p>
+      <div class="themes">
+        <figure class="theme">
+          <a href="examples/hedgerow-keepers-cards.html"><img src="shots/fan-parchment.png" width="1980" height="666" loading="lazy" alt="Parchment: three vellum cards with engraved titles and wax seals, and an oxblood back with a compass rose"></a>
+          <figcaption><b>parchment</b> Fantasy almanac. IM Fell and Alegreya. <span>Hedgerow Keepers, a co-op garden game</span></figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/drift-ledger-cards.html"><img src="shots/fan-neon.png" width="1980" height="666" loading="lazy" alt="Neon: three glowing cards on deep navy and a radar back"></a>
+          <figcaption><b>neon</b> Starship console. Chakra Petch and Plex. <span>Drift Ledger, a space trading game</span></figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/wordloom-cards.html"><img src="shots/fan-abstract.png" width="1404" height="478" loading="lazy" alt="Abstract: letter cards in blue and saffron colour blocks, a black Loom card and a back with two discs"></a>
+          <figcaption><b>abstract</b> Gallery print. Syne and Libre Franklin. <span>Wordloom, a word game from CSV</span></figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/pares-da-mare-cards.html"><img src="shots/fan-bright.png" width="1404" height="478" loading="lazy" alt="Bright: a fish, a shell and an octopus on sunburst stickers, and a confetti back"></a>
+          <figcaption><b>bright</b> Kids' sticker sheet. Fredoka and Lexend. <span>Pares da Maré, a memory game in Portuguese</span></figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/the-fourth-hour-cards.html"><img src="shots/fan-noir.png" width="2192" height="908" loading="lazy" alt="Noir: tarot-size case-file cards with typewriter text and a black back with a red seal"></a>
+          <figcaption><b>noir</b> Case file. Bodoni Moda and Courier Prime. <span>The Fourth Hour, a deduction game</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" class="mat" aria-labelledby="ex-title">
+    <div class="wrap">
+      <p class="kicker">Examples</p>
+      <h2 id="ex-title">Five invented games to open and print.</h2>
+      <ul class="games">
+        <li><img src="shots/card-parchment.png" width="478" height="666" loading="lazy" alt=""><div><h3>Hedgerow Keepers</h3><p>Co-op garden game · 41 poker cards · A4</p><p class="links"><a href="examples/hedgerow-keepers-cards.html">Cards</a><a href="examples/hedgerow-keepers-rules.html">Rules</a><a href="examples/hedgerow-keepers-box.html">Box</a><a href="examples/hedgerow-keepers-table.html">Table</a></p></div></li>
+        <li><img src="shots/card-neon.png" width="478" height="666" loading="lazy" alt=""><div><h3>Drift Ledger</h3><p>Space trading · 38 poker cards · Letter, short edge</p><p class="links"><a href="examples/drift-ledger-cards.html">Cards</a><a href="examples/drift-ledger-rules.html">Rules</a><a href="examples/drift-ledger-box.html">Box</a><a href="examples/drift-ledger-table.html">Table</a></p></div></li>
+        <li><img src="shots/card-abstract.png" width="334" height="478" loading="lazy" alt=""><div><h3>Wordloom</h3><p>Word game · 58 mini cards from CSV · A4</p><p class="links"><a href="examples/wordloom-cards.html">Cards</a><a href="examples/wordloom-rules.html">Rules</a><a href="examples/wordloom-box.html">Box</a><a href="examples/wordloom-table.html">Table</a></p></div></li>
+        <li><img src="shots/card-bright.png" width="334" height="478" loading="lazy" alt=""><div><h3 lang="pt">Pares da Maré</h3><p>Memory pairs in Portuguese · 24 mini cards</p><p class="links"><a href="examples/pares-da-mare-cards.html">Cards</a><a href="examples/pares-da-mare-rules.html">Rules</a><a href="examples/pares-da-mare-box.html">Box</a><a href="examples/pares-da-mare-table.html">Table</a></p></div></li>
+        <li><img src="shots/card-noir.png" width="532" height="908" loading="lazy" alt=""><div><h3>The Fourth Hour</h3><p>Deduction game · 18 tarot cards · A4</p><p class="links"><a href="examples/the-fourth-hour-cards.html">Cards</a><a href="examples/the-fourth-hour-rules.html">Rules</a><a href="examples/the-fourth-hour-box.html">Box</a><a href="examples/the-fourth-hour-table.html">Table</a></p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="paper" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Add it to your agent.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/cardgame-md
+/plugin install cardgame-md@cardgame-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, with skills.sh</h3>
+          <pre><code>npx skills add isatimur/cardgame-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/cardgame-md render game.json --out-dir print/</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mat">
+  <div class="wrap foot-row">
+    <p class="wordmark"><span class="mark" aria-hidden="true"></span>cardgame-md</p>
+    <p>Original games only: the skill will not copy a published game. Open source under the MIT licence. <a href="https://github.com/isatimur/cardgame-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

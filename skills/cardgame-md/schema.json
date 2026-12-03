@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://isatimur.github.io/cardgame-md/cardgame-md.schema.json",
+  "title": "cardgame-md game",
+  "description": "One card game: its name, card types, cards and rules. cardgame-md renders print-and-play card sheets with backs, a rules booklet, a tuck box and a play table.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "types"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The game's name. It goes on the backs, the box and the booklet cover." },
+    "tagline": { "type": "string", "maxLength": 120, "description": "One sentence for the cover and the box." },
+    "designer": { "type": "string", "maxLength": 60 },
+    "players": { "type": "string", "maxLength": 16, "description": "Such as \"2–4\"." },
+    "age": { "type": "string", "maxLength": 8, "description": "Such as \"10+\"." },
+    "time": { "type": "string", "maxLength": 20, "description": "Such as \"30 min\"." },
+    "lang": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "description": "Language tag. ar, he, fa and ur set pages right to left." },
+    "theme": { "enum": ["parchment", "neon", "abstract", "bright", "noir"] },
+    "size": { "enum": ["poker", "tarot", "mini"], "description": "poker 63 x 88 mm, tarot 70 x 120 mm, mini 44 x 63 mm." },
+    "paper": { "enum": ["a4", "letter"] },
+    "duplex": { "enum": ["long", "short"], "description": "The edge your printer flips on for two-sided printing." },
+    "keywords": { "type": "array", "maxItems": 40, "items": { "type": "string", "minLength": 1, "maxLength": 30 }, "description": "Words to highlight wherever they appear in rules text." },
+    "suits": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "label": { "type": "string", "maxLength": 24 },
+          "colour": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+          "icon": { "$ref": "#/$defs/icon" }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "label": { "type": "string", "maxLength": 24 },
+          "colour": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+          "icon": { "$ref": "#/$defs/icon" },
+          "costLabel": { "type": "string", "maxLength": 12 },
+          "valueLabel": { "type": "string", "maxLength": 12 },
+          "show": { "type": "array", "items": { "enum": ["cost", "value", "art", "type", "rules", "flavour", "foot"] }, "description": "The parts this type's cards show. The title always shows. Default: all." },
+          "titleArt": { "type": "boolean", "description": "Draw the card title large as the art, for letter or number cards." }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "type"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "type": { "type": "string" },
+          "cost": { "type": ["string", "number"], "maxLength": 4 },
+          "value": { "type": ["string", "number"], "maxLength": 4 },
+          "suit": { "type": "string" },
+          "icon": { "$ref": "#/$defs/icon" },
+          "art": { "type": "array", "maxItems": 24, "items": { "$ref": "#/$defs/shape" } },
+          "rules": { "type": "string", "maxLength": 420, "description": "**bold**, *italic*, [icon] and keywords work. A line break stays a line break." },
+          "flavour": { "type": "string", "maxLength": 200 },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 99 }
+        }
+      }
+    },
+    "cardsCsv": { "type": "string", "description": "A CSV file next to this one with more cards. Columns: title, type, cost, value, suit, icon, rules, flavour, quantity." },
+    "rules": { "type": "string", "maxLength": 16000, "description": "The rules booklet. # heading, ## sub-heading, - list, 1. list, > tip box." },
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "thickness": { "type": "number", "minimum": 0.1, "maximum": 1.5, "description": "One card's thickness in mm. Default 0.32." } }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "hand": { "type": "integer", "minimum": 1, "maximum": 12, "description": "Cards to deal on the play table. Default 5." } }
+    }
+  },
+  "$defs": {
+    "icon": {
+      "enum": ["sprout", "leaf", "flower", "sun", "drop", "cloud", "snowflake", "mushroom", "tree", "bee", "snail", "rocket", "planet", "star", "moon", "crate", "coin", "gear", "bolt", "signal", "comet", "orbit", "shield", "eye", "key", "lock", "magnifier", "footprint", "hat", "candle", "clock", "letter", "hourglass", "bell", "door", "book", "quill", "bubble", "heart", "crown", "people", "dice", "fish", "shell", "wave", "anchor", "boat", "whale", "octopus", "crab", "turtle", "circle", "square", "triangle", "diamond", "hexagon", "spiral"]
+    },
+    "paint": {
+      "anyOf": [
+        { "enum": ["card", "ink", "paper", "accent", "soft", "none"] },
+        { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" }
+      ]
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape"],
+      "description": "A shape on a 100 x 70 canvas.",
+      "properties": {
+        "shape": { "enum": ["circle", "ellipse", "rect", "triangle", "star", "line", "icon"] },
+        "x": { "type": "number" }, "y": { "type": "number" }, "r": { "type": "number" },
+        "rx": { "type": "number" }, "ry": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" },
+        "x2": { "type": "number" }, "y2": { "type": "number" }, "size": { "type": "number" }, "width": { "type": "number" },
+        "rotate": { "type": "number" }, "points": { "type": "integer", "minimum": 3, "maximum": 12 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "name": { "$ref": "#/$defs/icon" },
+        "fill": { "$ref": "#/$defs/paint" },
+        "stroke": { "$ref": "#/$defs/paint" }
+      }
+    }
+  }
+}

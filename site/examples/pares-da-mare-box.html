@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="cardgame-md">
+<title>Pares da Maré · box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Lexend:wght@400;600&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--sw:210mm;--sh:297mm;--cw:44mm;--ch:63mm;--k:0.72;--fs:6.6pt}
+@media print{html,body{width:210mm}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#c9cbc6;color:#17191c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 20px;background:#15171a;color:#eceee9;font-size:14px;line-height:1.4}
+.bar b{font-weight:650}
+.bar span{color:#aeb3ad}
+.bar .warn{color:#ffb1b8;font-weight:600;flex-basis:100%}
+.bar button{margin-inline-start:auto;font:650 14px/1 system-ui,sans-serif;background:#f4d35e;color:#15171a;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 64px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.cut{position:absolute;background:#17191c}
+.sheet-label{position:absolute;font:500 2.2mm/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#676c66;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.previews{display:flex;flex-wrap:wrap;gap:44px 56px;justify-content:center;align-items:flex-start;padding:36px 20px 64px}
+.pv{display:flex;flex-direction:column;gap:16px;align-items:center}
+.pv-row{display:flex;gap:12px;align-items:flex-start}
+.pv .card{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.18);border-radius:2.5mm}
+.pv figcaption{font:500 15px/1.35 system-ui,sans-serif;color:#17191c;text-align:center;max-width:52em}
+.pv figcaption b{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.pv figcaption span{display:block;color:#4d524c;font-weight:400;font-size:13.5px}
+@media screen and (max-width:860px){.sheets{zoom:.46}.previews{zoom:.6}}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.card{position:absolute;width:var(--cw);height:var(--ch);overflow:hidden;font-size:var(--fs);line-height:1.22;overflow-wrap:break-word;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--paper)}
+.card.front{display:flex;flex-direction:column}
+.c-head{flex:none;position:relative;display:flex;align-items:center;gap:.45em;min-width:0}
+.c-title{flex:1 1 auto;min-width:0;margin:0;font-weight:inherit;white-space:nowrap;overflow:hidden;font-size:calc(var(--ts,1)*1.55em);line-height:1.15}
+.c-title.wrap{white-space:normal}
+.c-num{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.c-num b{font-size:1.6em}
+.c-num small{font-size:.56em;text-transform:uppercase;letter-spacing:.06em;margin-top:.2em;white-space:nowrap}
+.c-art{flex:1 1 auto;min-height:20%;position:relative;overflow:hidden;display:grid;place-items:center}
+.c-art .art,.c-art .art-bg{position:absolute;inset:0;width:100%;height:100%}
+.c-art .art-icon{position:relative;width:auto;height:60%;max-width:60%;aspect-ratio:1}
+.c-glyph{position:relative;font-family:var(--display);font-weight:var(--display-weight,700);font-size:5.2em;line-height:1;white-space:nowrap}
+.c-type{flex:none;display:flex;gap:.5em;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7em;line-height:1.3;min-width:0}
+.c-type span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-text{flex:0 1 auto;max-height:47%;min-height:0;overflow:hidden;position:relative}
+.c-fit{font-size:calc(var(--scale,1)*1em)}
+.c-rules{margin:0}
+.c-flavour{margin:.55em 0 0;font-style:italic}
+.c-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:.6em;font-size:.6em;line-height:1.2;min-width:0}
+.c-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
+.ico-inline{width:1.2em;height:1.2em;vertical-align:-.25em}
+.ico .f{fill:var(--icon-fill,none)}
+.ico-inline .f,.c-type .ico .f,.c-foot .ico .f{fill:none}
+.kw{font-weight:700}
+.card.back{display:grid;place-items:center}
+.card.back.rot{transform:rotate(180deg)}
+.c-flag{position:absolute;left:0;right:0;bottom:0;background:#d4142b;color:#fff;font:700 9px/1.6 system-ui,sans-serif;text-align:center;letter-spacing:.04em;font-style:normal}
+@media print{.c-flag{display:none}}
+
+
+.theme-bright{--paper:#ffffff;--ink:#1d1846;--muted:#4d4874;--accent:#ff4f8b;--accent-ink:#ffffff;--line:rgba(29,24,70,.22);
+  --display:"Fredoka","Arial Rounded MT Bold","Noto Sans Arabic",sans-serif;--text:"Lexend","Verdana","Noto Sans Arabic","Noto Sans JP",sans-serif;--display-weight:600;
+  --c:#ff4f8b;--c-ink:#fff;--c-soft:color-mix(in srgb,var(--c) 30%,#fff);--tip:#fff4c2;--kw:var(--accent);--table:#4a35c0;--table-ink:#ffffff}
+.theme-bright.card{font-family:var(--text);color:var(--ink);background:radial-gradient(rgba(255,255,255,.26) .55mm,transparent .62mm) 0 0/3.4mm 3.4mm,var(--c)}
+.theme-bright.card.front{padding:calc(var(--k)*2.6mm);gap:calc(var(--k)*1.4mm)}
+.theme-bright .c-head{gap:0;background:#fff;border:.45mm solid var(--ink);border-radius:99px;min-height:2.5em;padding:0 .2em;box-shadow:0 .5mm 0 var(--ink)}
+.theme-bright .c-title{font-family:var(--display);font-weight:600;text-align:center;font-size:calc(var(--ts,1)*1.42em);padding:0 .3em}
+.theme-bright .c-num{width:2.3em;height:2.3em;border-radius:50%;background:#ffd23f;border:.45mm solid var(--ink);margin:-.25em -.45em}
+.theme-bright .c-value{background:#5ee0c0}
+.theme-bright .c-num b{font-family:var(--display);font-weight:700;font-size:1.3em}
+.theme-bright .c-num small{display:none}
+.theme-bright .c-art{border:.45mm solid var(--ink);border-radius:3mm;background:repeating-conic-gradient(from 0deg at 50% 52%,var(--c-soft) 0 10deg,#fff 10deg 20deg);box-shadow:0 .6mm 0 var(--ink);color:var(--ink);--icon-fill:var(--c)}
+.theme-bright .c-art .art-bg{display:none}
+.theme-bright .c-art .art-icon{stroke-width:1.35;height:66%;max-width:66%}
+.theme-bright .c-art.has-shapes{background:#fff}
+.theme-bright .c-type{color:var(--c-ink);font-family:var(--display);font-weight:600;letter-spacing:.08em;font-size:.72em;margin:-.3mm 0}
+.theme-bright .c-type .c-suit::before{content:"· "}
+.theme-bright .c-text{background:#fff;border:.45mm solid var(--ink);border-radius:2.4mm;padding:.55em .7em;box-shadow:0 .5mm 0 var(--ink)}
+.theme-bright .c-rules{text-align:center;line-height:1.25}
+.theme-bright .kw{color:color-mix(in srgb,var(--c) 75%,#000);font-weight:600}
+.theme-bright .c-flavour{text-align:center;color:var(--muted);font-style:normal;font-size:.9em}
+.theme-bright .c-foot{color:var(--c-ink);font-family:var(--display);font-weight:600;justify-content:center;font-size:.58em}
+.theme-bright.card.no-text .c-art{flex:1 1 auto}
+.theme-bright.card.back{background:radial-gradient(circle,#ffd23f 0 .9mm,transparent 1mm) 0 0/7mm 7mm,radial-gradient(circle,#ff4f8b 0 .8mm,transparent .9mm) 3.5mm 3.5mm/7mm 7mm,radial-gradient(circle,#5ee0c0 0 .7mm,transparent .8mm) 3.5mm 0/7mm 7mm,radial-gradient(circle,#ffffff 0 .55mm,transparent .65mm) 0 3.5mm/7mm 7mm,#5b3cc4}
+.theme-bright .br-back{width:72%;aspect-ratio:1;border-radius:50%;background:#fff;border:.7mm solid var(--ink);box-shadow:0 .8mm 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;padding:3mm}
+.theme-bright .br-star{width:36%;height:auto}
+.theme-bright .br-name{font-family:var(--display);font-weight:700;font-size:calc(var(--k)*9.5pt);line-height:1.02;text-align:center;color:var(--ink);overflow-wrap:break-word;max-width:100%}
+.theme-bright .pg{font-family:var(--text);font-size:10.2pt}
+.theme-bright .pg h2{color:#5b3cc4}
+.theme-bright .pg h2::after{content:"";display:block;width:16mm;height:1.6mm;border-radius:2mm;margin-top:1.8mm;background:#ffd23f}
+.theme-bright .pg .tip{background:#fff4c2;border-inline-start-color:#ff4f8b;border-radius:2mm}
+.theme-bright .pg-cover,.theme-bright .pg-back{background:radial-gradient(circle,#ffd23f 0 .9mm,transparent 1mm) 0 0/8mm 8mm,radial-gradient(circle,#ff4f8b 0 .8mm,transparent .9mm) 4mm 4mm/8mm 8mm,#5b3cc4;color:#fff}
+.theme-bright .pg-cover .cv-name{color:#fff;font-size:34pt;text-shadow:0 1mm 0 #1d1846}
+.theme-bright .pg-cover .cv-tag,.theme-bright .pg-back .bk-small{color:#f2edff}
+.theme-bright .pg-cover .cv-meta{background:#fff;color:var(--ink);border:.45mm solid var(--ink);border-radius:99px;padding:1.6mm 4mm}
+.theme-bright .bx-front{background:radial-gradient(rgba(255,255,255,.3) .55mm,transparent .62mm) 0 0/3.4mm 3.4mm,#ff4f8b;color:#fff}
+.theme-bright .bx-front .bx-name{text-shadow:0 .6mm 0 #1d1846}
+.theme-bright .bx-front .bx-meta{background:#fff;color:var(--ink);border-radius:99px;padding:.8mm 2.2mm}
+.theme-bright .bx-side,.theme-bright .bx-lid{background:#ffd23f;color:var(--ink)}
+
+
+.boxwrap{display:flex;justify-content:center;padding:28px 16px 64px}
+.boxsheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.boxsheet .bx{position:absolute;overflow:hidden}
+.boxsheet .bx.card{border-radius:0}
+.bx-front,.bx-side,.bx-lid,.bx-bottom{background:var(--paper);color:var(--ink);font-family:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bx-front{justify-content:space-between;padding:calc(var(--notch) + 2.5mm) 4mm 4mm;gap:2mm}
+.bx-front .bx-name{font-family:var(--display);font-weight:var(--display-weight,700);font-size:15pt;line-height:1;overflow-wrap:break-word;max-width:100%}
+.bx-front .bx-one{position:relative;width:calc(var(--cw) * var(--bs));height:calc(var(--ch) * var(--bs));flex:none}
+.bx-front .bx-one .card{left:0;top:0;transform:scale(var(--bs));transform-origin:0 0;border-radius:2mm;box-shadow:0 .4mm 1.4mm rgba(0,0,0,.3)}
+.bx-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.6mm 2.6mm;font-size:6.6pt;line-height:1.2}
+.bx-meta span{display:inline-flex;align-items:center;gap:.8mm;white-space:nowrap}
+.bx-meta .ico{width:1.2em;height:1.2em;color:var(--accent)}
+.bx-side{background:var(--accent);color:var(--accent-ink)}
+.bx-side p{transform:rotate(-90deg);white-space:nowrap;font-family:var(--display);font-weight:var(--display-weight,700);font-size:9.5pt;line-height:1;width:var(--len);text-align:center;overflow:hidden;text-overflow:ellipsis}
+.bx-side p small{font-family:var(--text);font-weight:400;font-size:.75em;margin-inline-start:2.5mm;opacity:.85}
+.bx-lid{background:var(--accent);color:var(--accent-ink)}
+.bx-lid p{transform:rotate(180deg);font-family:var(--display);font-weight:var(--display-weight,700);font-size:10pt;line-height:1.05;padding:0 3mm;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bx-bottom{font-size:6.5pt;line-height:1.3;padding:0 3mm;gap:.6mm}
+.bx-bottom b{font-family:var(--display);font-size:1.25em}
+.boxlines{position:absolute;left:0;top:0;width:var(--sw);height:var(--sh);pointer-events:none}
+.boxlines .cut{fill:none;stroke:#17191c;stroke-width:.3}
+.boxlines .fold{fill:none;stroke:#17191c;stroke-width:.25;stroke-dasharray:1.6 1.2}
+.boxlines .glue{stroke:none}
+.boxlines text{font:500 2.4px ui-monospace,"SF Mono",Menlo,monospace;fill:#575c56;letter-spacing:.06px}
+.legend{position:absolute;display:flex;gap:4mm;align-items:center;font:500 2.4mm/1.2 ui-monospace,"SF Mono",Menlo,monospace;color:#575c56;white-space:nowrap}
+.legend i{display:inline-block;width:7mm;height:0;border-top:.3mm solid #17191c;vertical-align:middle;margin-inline-end:1.2mm}
+.legend i.f{border-top-style:dashed}
+.legend i.g{height:2.6mm;border:.2mm solid #9aa09a;background:repeating-linear-gradient(45deg,#c9cdc8 0 .4mm,transparent .4mm 1.3mm)}
+@media screen and (max-width:860px){.boxwrap{zoom:.46}}
+@media print{.boxwrap{display:block;padding:0}.boxsheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="bar"><b dir="auto">Pares da Maré</b><span>Tuck box · inside 46 × 65 × 10 mm · Depth = 24 cards × 0.32 mm + 2 mm = 9.68 mm, rounded up to 10 mm.</span><span>Print one-sided at 100% on card stock. Cut the solid lines, fold the dashed lines, glue the hatched flaps.</span><button type="button" data-print>Print</button></header>
+<main class="boxwrap theme-bright"><section class="boxsheet" data-box="46x65x10" aria-label="Tuck box net">
+<div style="left:44.5mm;top:122mm;width:46mm;height:65mm" class="bx card back theme-bright"><div class="br-back"><svg class="br-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" fill="#ffd23f" stroke="#1d1846" stroke-width="1.5" stroke-linejoin="round"/></svg><p class="br-name" dir="auto">Pares da Maré</p></div></div>
+<div class="bx bx-front theme-bright" style="left:100.5mm;top:122mm;width:46mm;height:65mm;--notch:8.36mm;--bs:0.41"><p class="bx-name" dir="auto">Pares da Maré</p><div class="bx-one"><div class="card front theme-bright t-mar no-text" style="--c:#2fb6e8;--c-ink:#16130f" data-title="Peixe"><header class="c-head"><h3 class="c-title" dir="auto">Peixe</h3></header><div class="c-art"><svg class="art-bg" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="20.92" y="4.59" width="20.49" height="20.49" transform="rotate(61.42 31.17 14.83)"/><polygon points="66.27,6.42 77.25,25.83 55.3,25.83" transform="rotate(15.31 66.27 17.39)"/><rect x="58.03" y="16.76" width="38.7" height="38.7" transform="rotate(79.5 77.38 36.11)"/></svg><svg class="ico art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M3 12c3-4.5 9.5-6 14 0-4.5 6-11 4.5-14 0z"/><path class="f" d="M17 12l4-3.5v7z"/><circle class="f" cx="7.8" cy="11.2" r=".8"/></svg></div></div></div><p class="bx-meta"><span>24 cartas</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle class="f" cx="16.5" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 4.5 2.4 4.5 5.3"/></svg>1–4</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>4+</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>15 min</span></p></div>
+<div class="bx bx-side theme-bright" style="left:90.5mm;top:122mm;width:10mm;height:65mm"><p dir="auto" style="--len:59mm">Pares da Maré<small>24 cartas</small></p></div>
+<div class="bx bx-side theme-bright" style="left:146.5mm;top:122mm;width:10mm;height:65mm"><p dir="auto" style="--len:59mm">Pares da Maré<small>24 cartas</small></p></div>
+<div class="bx bx-lid theme-bright" style="left:44.5mm;top:112mm;width:46mm;height:10mm"><p dir="auto">Pares da Maré</p></div>
+<div class="bx bx-bottom theme-bright" style="left:44.5mm;top:187mm;width:46mm;height:10mm"><b dir="auto">Pares da Maré</b><span dir="auto">Um jogo de cartas para imprimir e jogar</span></div>
+<svg class="boxlines" viewBox="0 0 210 297" aria-hidden="true">
+<defs><pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".45" height="1.6" fill="#b9beb8"/></pattern></defs>
+<path class="glue" d="M156.5,122 L165.5,126 L165.5,183 L156.5,187 Z" fill="url(#hatch)"/><path class="glue" d="M100.5,187 L146.5,187 L144.5,195.5 L102.5,195.5 Z" fill="url(#hatch)"/>
+<path class="fold" d="M44.5,112 L90.5,112 M44.5,122 L90.5,122 M90.5,122 L100.5,122 M146.5,122 L156.5,122 M90.5,122 L90.5,187 M100.5,122 L100.5,187 M146.5,122 L146.5,187 M156.5,122 L156.5,187 M44.5,187 L156.5,187"/>
+<path class="cut" d="M44.5,197 L44.5,106 A6,6 0 0 1 50.5,100 L84.5,100 A6,6 0 0 1 90.5,106 L90.5,122 L91.7,113 L98,113 L100.5,116 L100.5,122 L115.14,122 A8.36,8.36 0 0 0 131.86,122 L146.5,122 L146.5,116 L149,113 L155.3,113 L156.5,122 L165.5,126 L165.5,183 L156.5,187 L155.3,196 L149,196 L146.5,193 L146.5,187 L144.5,195.5 L102.5,195.5 L100.5,187 L100.5,193 L98,196 L91.7,196 L90.5,187 L90.5,197 Z"/>
+<text x="161" y="154.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 161 154.5)">cola</text><text x="123.5" y="192.05" text-anchor="middle" dominant-baseline="middle">cola</text>
+</svg>
+<p class="legend" style="left:44.5mm;top:201mm"><span><i></i>cut</span><span><i class="f"></i>fold</span><span><i class="g"></i>cola</span><span dir="auto">Pares da Maré · 46 × 65 × 10 mm</span></p>
+</section></main>
+<script>(function(){var MIN=6;function over(b,c){return c.scrollHeight>b.clientHeight+1}
+function fitCard(card){var t=card.querySelector('.c-title'),ts=1;card.style.setProperty('--ts','1');
+if(t){t.classList.remove('wrap');while(t.scrollWidth>t.clientWidth+1&&ts>0.62){ts=Math.round((ts-0.04)*100)/100;card.style.setProperty('--ts',String(ts));}if(t.scrollWidth>t.clientWidth+1)t.classList.add('wrap');}
+var b=card.querySelector('.c-text'),c=card.querySelector('.c-fit'),ok=true;
+if(b&&c){card.style.setProperty('--scale','1');var base=parseFloat(getComputedStyle(c).fontSize)*0.75,s=1;
+while(over(b,c)&&base*(s-0.04)>=MIN-0.001){s=Math.round((s-0.04)*100)/100;card.style.setProperty('--scale',String(s));}
+card.setAttribute('data-pt',String(Math.round(base*s*10)/10));ok=!over(b,c);}
+var f=card.querySelector('.c-flag');if(f)f.remove();card.classList.toggle('c-overflow',!ok);
+if(!ok){var i=document.createElement('i');i.className='c-flag';i.textContent='Text too long';card.appendChild(i);}return ok;}
+function fit(){var bad=[],min=99;document.querySelectorAll('.card.front').forEach(function(card){if(!fitCard(card)){var n=card.getAttribute('data-title');if(bad.indexOf(n)<0)bad.push(n);}
+var p=parseFloat(card.getAttribute('data-pt')||'99');if(p<min)min=p;});var d=document.documentElement;
+d.setAttribute('data-fit',bad.length?'overflow':'ok');d.setAttribute('data-min-pt',String(min));
+var l=document.querySelector('[data-overflow]');if(l){l.textContent=bad.length?'Text too long on: '+bad.join(', '):'';l.hidden=!bad.length;}}
+window.cardgameFit=fit;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);
+var p=document.querySelector('[data-print]');if(p)p.addEventListener('click',function(){print()});})();</script>
+</body>
+</html>

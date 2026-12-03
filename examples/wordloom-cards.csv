@@ -1,0 +1,26 @@
+title,type,suit,value,quantity,rules
+A,letter,indigo,1,4,
+E,letter,saffron,1,5,
+I,letter,moss,1,3,
+O,letter,indigo,1,3,
+U,letter,saffron,2,2,
+B,letter,moss,3,2,
+C,letter,indigo,3,2,
+D,letter,saffron,2,2,
+F,letter,moss,4,1,
+G,letter,indigo,2,2,
+H,letter,saffron,4,2,
+K,letter,moss,5,1,
+L,letter,indigo,1,3,
+M,letter,saffron,3,2,
+N,letter,moss,1,3,
+P,letter,indigo,3,2,
+R,letter,saffron,1,3,
+S,letter,moss,1,4,
+T,letter,indigo,1,3,
+W,letter,saffron,4,1,
+Y,letter,moss,4,1,
+Z,letter,indigo,10,1,
+Knot,loom,,,2,"**Knot**: join two of your words that share a letter. Score them as one word."
+Unravel,loom,,,2,"**Unravel**: take the last letter of another player's word, if what is left is still a word. Add it to one of yours."
+Bright Thread,loom,,,2,"Choose a colour. Until your next turn, every letter you **Weave** counts as that **Thread**."

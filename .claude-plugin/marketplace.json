@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "cardgame-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Describe your card game, get a print-and-play deck with backs, rules and a box to fold. Install via /plugin marketplace add isatimur/cardgame-md or npx skills add isatimur/cardgame-md.",
+  "plugins": [
+    {
+      "name": "cardgame-md",
+      "source": "./",
+      "description": "cardgame-md skill: rough notes → JSON → validate → theme previews → one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/cardgame-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

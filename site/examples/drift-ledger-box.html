@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="cardgame-md">
+<title>Drift Ledger · box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+@page{size:215.9mm 279.4mm;margin:0}
+:root{--sw:215.9mm;--sh:279.4mm;--cw:63mm;--ch:88mm;--k:1;--fs:7.6pt}
+@media print{html,body{width:215.9mm}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#c9cbc6;color:#17191c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 20px;background:#15171a;color:#eceee9;font-size:14px;line-height:1.4}
+.bar b{font-weight:650}
+.bar span{color:#aeb3ad}
+.bar .warn{color:#ffb1b8;font-weight:600;flex-basis:100%}
+.bar button{margin-inline-start:auto;font:650 14px/1 system-ui,sans-serif;background:#f4d35e;color:#15171a;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 64px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.cut{position:absolute;background:#17191c}
+.sheet-label{position:absolute;font:500 2.2mm/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#676c66;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.previews{display:flex;flex-wrap:wrap;gap:44px 56px;justify-content:center;align-items:flex-start;padding:36px 20px 64px}
+.pv{display:flex;flex-direction:column;gap:16px;align-items:center}
+.pv-row{display:flex;gap:12px;align-items:flex-start}
+.pv .card{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.18);border-radius:2.5mm}
+.pv figcaption{font:500 15px/1.35 system-ui,sans-serif;color:#17191c;text-align:center;max-width:52em}
+.pv figcaption b{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.pv figcaption span{display:block;color:#4d524c;font-weight:400;font-size:13.5px}
+@media screen and (max-width:860px){.sheets{zoom:.46}.previews{zoom:.6}}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.card{position:absolute;width:var(--cw);height:var(--ch);overflow:hidden;font-size:var(--fs);line-height:1.22;overflow-wrap:break-word;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--paper)}
+.card.front{display:flex;flex-direction:column}
+.c-head{flex:none;position:relative;display:flex;align-items:center;gap:.45em;min-width:0}
+.c-title{flex:1 1 auto;min-width:0;margin:0;font-weight:inherit;white-space:nowrap;overflow:hidden;font-size:calc(var(--ts,1)*1.55em);line-height:1.15}
+.c-title.wrap{white-space:normal}
+.c-num{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.c-num b{font-size:1.6em}
+.c-num small{font-size:.56em;text-transform:uppercase;letter-spacing:.06em;margin-top:.2em;white-space:nowrap}
+.c-art{flex:1 1 auto;min-height:20%;position:relative;overflow:hidden;display:grid;place-items:center}
+.c-art .art,.c-art .art-bg{position:absolute;inset:0;width:100%;height:100%}
+.c-art .art-icon{position:relative;width:auto;height:60%;max-width:60%;aspect-ratio:1}
+.c-glyph{position:relative;font-family:var(--display);font-weight:var(--display-weight,700);font-size:5.2em;line-height:1;white-space:nowrap}
+.c-type{flex:none;display:flex;gap:.5em;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7em;line-height:1.3;min-width:0}
+.c-type span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-text{flex:0 1 auto;max-height:47%;min-height:0;overflow:hidden;position:relative}
+.c-fit{font-size:calc(var(--scale,1)*1em)}
+.c-rules{margin:0}
+.c-flavour{margin:.55em 0 0;font-style:italic}
+.c-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:.6em;font-size:.6em;line-height:1.2;min-width:0}
+.c-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
+.ico-inline{width:1.2em;height:1.2em;vertical-align:-.25em}
+.ico .f{fill:var(--icon-fill,none)}
+.ico-inline .f,.c-type .ico .f,.c-foot .ico .f{fill:none}
+.kw{font-weight:700}
+.card.back{display:grid;place-items:center}
+.card.back.rot{transform:rotate(180deg)}
+.c-flag{position:absolute;left:0;right:0;bottom:0;background:#d4142b;color:#fff;font:700 9px/1.6 system-ui,sans-serif;text-align:center;letter-spacing:.04em;font-style:normal}
+@media print{.c-flag{display:none}}
+
+
+.theme-neon{--paper:#080c1a;--ink:#e2f7ff;--muted:#8ea6bd;--accent:#3ef0ff;--accent-ink:#04121a;--line:rgba(62,240,255,.28);
+  --display:"Chakra Petch","Avenir Next Condensed","Noto Sans Arabic",sans-serif;--text:"IBM Plex Sans Condensed","Arial Narrow","Noto Sans Arabic","Noto Sans JP",sans-serif;--display-weight:700;
+  --c:#3ef0ff;--c-ink:#04121a;--c-soft:color-mix(in srgb,var(--c) 22%,#080c1a);--tip:rgba(62,240,255,.08);--kw:var(--accent);--table:#04060d;--table-ink:#e2f7ff}
+.theme-neon.card{font-family:var(--text);color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 62%),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a}
+.theme-neon.card.front{padding:calc(var(--k)*3.6mm) calc(var(--k)*3.7mm) calc(var(--k)*2.8mm)}
+.theme-neon.card.front::before{content:"";position:absolute;inset:calc(var(--k)*1.7mm);border:.28mm solid var(--c);clip-path:polygon(2.6mm 0,100% 0,100% calc(100% - 2.6mm),calc(100% - 2.6mm) 100%,0 100%,0 2.6mm);box-shadow:inset 0 0 1.6mm color-mix(in srgb,var(--c) 45%,transparent);pointer-events:none}
+.theme-neon.card.front::after{content:"";position:absolute;right:calc(var(--k)*1.7mm);top:calc(var(--k)*1.7mm + 9mm);width:.9mm;height:7mm;background:repeating-linear-gradient(var(--c) 0 .5mm,transparent .5mm 1.1mm);opacity:.8}
+.theme-neon .c-head{gap:.5em;min-height:2.4em}
+.theme-neon .c-title{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:calc(var(--ts,1)*1.38em);color:#f4fdff;text-shadow:0 0 .7mm color-mix(in srgb,var(--c) 80%,transparent)}
+.theme-neon .c-num b{font-family:var(--display);font-weight:700;font-size:1.45em}
+.theme-neon .c-num small{font-family:"IBM Plex Mono",monospace;font-size:.48em;letter-spacing:.08em}
+.theme-neon .c-cost{min-width:2.5em;height:2.6em;padding:0 .3em;background:var(--c);color:var(--c-ink);clip-path:polygon(.55em 0,100% 0,100% calc(100% - .55em),calc(100% - .55em) 100%,0 100%,0 .55em);box-shadow:0 0 2mm var(--c)}
+.theme-neon .c-value{min-width:2.5em;height:2.6em;padding:0 .3em;border:.28mm solid var(--c);color:var(--c);background:rgba(8,12,26,.6)}
+.theme-neon .c-art{margin:1.4mm 0 1.2mm;clip-path:polygon(2.6mm 0,100% 0,100% calc(100% - 2.6mm),calc(100% - 2.6mm) 100%,0 100%,0 2.6mm);background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 .3mm,transparent .3mm .9mm),radial-gradient(70% 70% at 50% 55%,var(--c-soft),#060914 78%);color:var(--c);--icon-fill:color-mix(in srgb,var(--c) 22%,transparent);border-top:.28mm solid var(--c);border-bottom:.28mm solid var(--c)}
+.theme-neon .c-art .art-bg{fill:none;stroke:var(--c);stroke-width:.45;opacity:.35}
+.theme-neon .c-art .art-icon{stroke-width:1;height:54%;filter:drop-shadow(0 0 .7mm var(--c))}
+.theme-neon .c-type{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--c);justify-content:flex-start;letter-spacing:.1em;font-size:.66em}
+.theme-neon .c-type::before{content:"//";opacity:.6}
+.theme-neon .c-type .c-suit::before{content:"· ";opacity:.6}
+.theme-neon .c-text{margin-top:.8mm}
+.theme-neon .c-rules{line-height:1.24}
+.theme-neon .kw{color:var(--c);font-weight:600;letter-spacing:.02em}
+.theme-neon .c-rules .ico-inline{color:var(--c)}
+.theme-neon .c-flavour{color:var(--muted);font-size:.94em;line-height:1.2;padding-inline-start:.6em;border-inline-start:.25mm solid var(--line)}
+.theme-neon .c-foot{margin-top:auto;padding-top:.8mm;font-family:"IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.theme-neon .c-foot .ico{color:var(--c)}
+.theme-neon.card.back{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 4.6mm,rgba(62,240,255,.08) 4.6mm 4.8mm),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,radial-gradient(circle at 50% 50%,#0f1834,#05070f 75%);color:#3ef0ff}
+.theme-neon .ne-back{display:flex;flex-direction:column;align-items:center;gap:3mm;width:80%}
+.theme-neon .ne-radar{width:66%;height:auto;filter:drop-shadow(0 0 1.2mm rgba(62,240,255,.6))}
+.theme-neon .ne-name{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.24em;font-size:calc(var(--k)*8.4pt);text-align:center;color:#f4fdff;text-shadow:0 0 1mm #3ef0ff,0 0 2.4mm #ff4fd8;max-width:100%;overflow-wrap:break-word}
+.theme-neon .pg{background:linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a;color:var(--ink)}
+.theme-neon .pg h2{text-transform:uppercase;letter-spacing:.04em;text-shadow:0 0 1mm rgba(62,240,255,.6)}
+.theme-neon .pg h3{color:#ff8be6}
+.theme-neon .pg-cover{background:radial-gradient(90% 55% at 50% 100%,rgba(255,79,216,.25),transparent 70%),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a}
+.theme-neon .pg-cover .cv-name{text-transform:uppercase;letter-spacing:.05em;color:#f4fdff;text-shadow:0 0 1.4mm #3ef0ff,0 0 3mm #ff4fd8}
+.theme-neon .bx-front{background:radial-gradient(120% 60% at 50% 0%,rgba(62,240,255,.25),transparent 62%),linear-gradient(rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,linear-gradient(90deg,rgba(62,240,255,.07) .18mm,transparent .18mm) 0 0/3mm 3mm,#080c1a;box-shadow:inset 0 0 0 1.4mm #080c1a,inset 0 0 0 1.7mm #3ef0ff}
+.theme-neon .bx-front .bx-name{text-transform:uppercase;letter-spacing:.06em;text-shadow:0 0 1mm #3ef0ff}
+.theme-neon .bx-side,.theme-neon .bx-lid{background:#0d1530;color:#3ef0ff}
+
+
+.boxwrap{display:flex;justify-content:center;padding:28px 16px 64px}
+.boxsheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.boxsheet .bx{position:absolute;overflow:hidden}
+.boxsheet .bx.card{border-radius:0}
+.bx-front,.bx-side,.bx-lid,.bx-bottom{background:var(--paper);color:var(--ink);font-family:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bx-front{justify-content:space-between;padding:calc(var(--notch) + 2.5mm) 4mm 4mm;gap:2mm}
+.bx-front .bx-name{font-family:var(--display);font-weight:var(--display-weight,700);font-size:15pt;line-height:1;overflow-wrap:break-word;max-width:100%}
+.bx-front .bx-one{position:relative;width:calc(var(--cw) * var(--bs));height:calc(var(--ch) * var(--bs));flex:none}
+.bx-front .bx-one .card{left:0;top:0;transform:scale(var(--bs));transform-origin:0 0;border-radius:2mm;box-shadow:0 .4mm 1.4mm rgba(0,0,0,.3)}
+.bx-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.6mm 2.6mm;font-size:6.6pt;line-height:1.2}
+.bx-meta span{display:inline-flex;align-items:center;gap:.8mm;white-space:nowrap}
+.bx-meta .ico{width:1.2em;height:1.2em;color:var(--accent)}
+.bx-side{background:var(--accent);color:var(--accent-ink)}
+.bx-side p{transform:rotate(-90deg);white-space:nowrap;font-family:var(--display);font-weight:var(--display-weight,700);font-size:9.5pt;line-height:1;width:var(--len);text-align:center;overflow:hidden;text-overflow:ellipsis}
+.bx-side p small{font-family:var(--text);font-weight:400;font-size:.75em;margin-inline-start:2.5mm;opacity:.85}
+.bx-lid{background:var(--accent);color:var(--accent-ink)}
+.bx-lid p{transform:rotate(180deg);font-family:var(--display);font-weight:var(--display-weight,700);font-size:10pt;line-height:1.05;padding:0 3mm;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bx-bottom{font-size:6.5pt;line-height:1.3;padding:0 3mm;gap:.6mm}
+.bx-bottom b{font-family:var(--display);font-size:1.25em}
+.boxlines{position:absolute;left:0;top:0;width:var(--sw);height:var(--sh);pointer-events:none}
+.boxlines .cut{fill:none;stroke:#17191c;stroke-width:.3}
+.boxlines .fold{fill:none;stroke:#17191c;stroke-width:.25;stroke-dasharray:1.6 1.2}
+.boxlines .glue{stroke:none}
+.boxlines text{font:500 2.4px ui-monospace,"SF Mono",Menlo,monospace;fill:#575c56;letter-spacing:.06px}
+.legend{position:absolute;display:flex;gap:4mm;align-items:center;font:500 2.4mm/1.2 ui-monospace,"SF Mono",Menlo,monospace;color:#575c56;white-space:nowrap}
+.legend i{display:inline-block;width:7mm;height:0;border-top:.3mm solid #17191c;vertical-align:middle;margin-inline-end:1.2mm}
+.legend i.f{border-top-style:dashed}
+.legend i.g{height:2.6mm;border:.2mm solid #9aa09a;background:repeating-linear-gradient(45deg,#c9cdc8 0 .4mm,transparent .4mm 1.3mm)}
+@media screen and (max-width:860px){.boxwrap{zoom:.46}}
+@media print{.boxwrap{display:block;padding:0}.boxsheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="bar"><b dir="auto">Drift Ledger</b><span>Tuck box · inside 65 × 90 × 14.5 mm · Depth = 38 cards × 0.32 mm + 2 mm = 14.16 mm, rounded up to 14.5 mm.</span><span>Print one-sided at 100% on card stock. Cut the solid lines, fold the dashed lines, glue the hatched flaps.</span><button type="button" data-print>Print</button></header>
+<main class="boxwrap theme-neon"><section class="boxsheet" data-box="65x90x14.5" aria-label="Tuck box net">
+<div style="left:23.95mm;top:100.7mm;width:65mm;height:90mm" class="bx card back theme-neon"><div class="ne-back"><svg class="ne-radar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width=".8"/><circle cx="50" cy="50" r="34" stroke-width=".5" opacity=".7"/><circle cx="50" cy="50" r="22" stroke-width=".5" opacity=".7"/><path d="M50 2v96M2 50h96" stroke-width=".35" opacity=".6"/><path d="M50 50L82 18" stroke-width="1.4"/></g><path d="M50 50L82 18A46 46 0 0 1 96 50z" fill="currentColor" opacity=".18"/><circle cx="67" cy="38" r="2.2" fill="#ff4fd8"/><circle cx="31" cy="64" r="1.6" fill="#ff4fd8"/><circle cx="50" cy="50" r="2.4" fill="currentColor"/></svg><p class="ne-name" dir="auto">Drift Ledger</p></div></div>
+<div class="bx bx-front theme-neon" style="left:103.45mm;top:100.7mm;width:65mm;height:90mm;--notch:11mm;--bs:0.54"><p class="bx-name" dir="auto">Drift Ledger</p><div class="bx-one"><div class="card front theme-neon t-cargo" style="--c:#3ef0ff;--c-ink:#16130f" data-title="Ice Cores"><header class="c-head"><span class="c-num c-cost"><b dir="auto">2</b><small dir="auto">buy</small></span><h3 class="c-title" dir="auto">Ice Cores</h3><span class="c-num c-value"><b dir="auto">4</b><small dir="auto">sell</small></span></header><div class="c-art"><svg class="art-bg" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><circle cx="85.61" cy="36.89" r="18.67"/><rect x="8.2" y="29.86" width="43" height="43" transform="rotate(37.82 29.7 51.36)"/><rect x="20.83" y="18.73" width="18.04" height="18.04" transform="rotate(38.18 29.85 27.75)"/></svg><svg class="ico art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.6 4l2.4 2 2.4-2M9.6 20l2.4-2 2.4 2"/></svg></div><p class="c-type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="2.2"/><ellipse class="f" cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle class="f" cx="19.5" cy="7.6" r="1.2"/></svg><span dir="auto">Cargo</span><span class="c-suit" dir="auto">Kessel Ring</span></p><div class="c-text"><div class="c-fit"><p class="c-rules" dir="auto">Worth 1 more when you <strong><b class="kw">Sell</b></strong> at Ember Gate.</p><p class="c-flavour" dir="auto">Mined at dawn, melting by noon.</p></div></div><footer class="c-foot"><span dir="auto">Drift Ledger</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.6 4l2.4 2 2.4-2M9.6 20l2.4-2 2.4 2"/></svg></footer></div></div><p class="bx-meta"><span>38 cards</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle class="f" cx="16.5" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 4.5 2.4 4.5 5.3"/></svg>2–4</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>12+</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>45 min</span></p></div>
+<div class="bx bx-side theme-neon" style="left:88.95mm;top:100.7mm;width:14.5mm;height:90mm"><p dir="auto" style="--len:84mm">Drift Ledger<small>38 cards</small></p></div>
+<div class="bx bx-side theme-neon" style="left:168.45mm;top:100.7mm;width:14.5mm;height:90mm"><p dir="auto" style="--len:84mm">Drift Ledger<small>38 cards</small></p></div>
+<div class="bx bx-lid theme-neon" style="left:23.95mm;top:86.2mm;width:65mm;height:14.5mm"><p dir="auto">Drift Ledger</p></div>
+<div class="bx bx-bottom theme-neon" style="left:23.95mm;top:190.7mm;width:65mm;height:14.5mm"><b dir="auto">Drift Ledger</b><span dir="auto">A print-and-play card game</span></div>
+<svg class="boxlines" viewBox="0 0 215.9 279.4" aria-hidden="true">
+<defs><pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".45" height="1.6" fill="#b9beb8"/></pattern></defs>
+<path class="glue" d="M182.95,100.7 L191.95,104.7 L191.95,186.7 L182.95,190.7 Z" fill="url(#hatch)"/><path class="glue" d="M103.45,190.7 L168.45,190.7 L166.45,203.7 L105.45,203.7 Z" fill="url(#hatch)"/>
+<path class="fold" d="M23.95,86.2 L88.95,86.2 M23.95,100.7 L88.95,100.7 M88.95,100.7 L103.45,100.7 M168.45,100.7 L182.95,100.7 M88.95,100.7 L88.95,190.7 M103.45,100.7 L103.45,190.7 M168.45,100.7 L168.45,190.7 M182.95,100.7 L182.95,190.7 M23.95,190.7 L182.95,190.7"/>
+<path class="cut" d="M23.95,205.2 L23.95,80.2 A6,6 0 0 1 29.95,74.2 L82.95,74.2 A6,6 0 0 1 88.95,80.2 L88.95,100.7 L90.15,87.2 L100.95,87.2 L103.45,90.2 L103.45,100.7 L124.95,100.7 A11,11 0 0 0 146.95,100.7 L168.45,100.7 L168.45,90.2 L170.95,87.2 L181.75,87.2 L182.95,100.7 L191.95,104.7 L191.95,186.7 L182.95,190.7 L181.75,204.2 L170.95,204.2 L168.45,201.2 L168.45,190.7 L166.45,203.7 L105.45,203.7 L103.45,190.7 L103.45,201.2 L100.95,204.2 L90.15,204.2 L88.95,190.7 L88.95,205.2 Z"/>
+<text x="187.45" y="145.7" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 187.45 145.7)">glue</text><text x="135.95" y="198" text-anchor="middle" dominant-baseline="middle">glue</text>
+</svg>
+<p class="legend" style="left:23.95mm;top:209.2mm"><span><i></i>cut</span><span><i class="f"></i>fold</span><span><i class="g"></i>glue</span><span dir="auto">Drift Ledger · 65 × 90 × 14.5 mm</span></p>
+</section></main>
+<script>(function(){var MIN=6;function over(b,c){return c.scrollHeight>b.clientHeight+1}
+function fitCard(card){var t=card.querySelector('.c-title'),ts=1;card.style.setProperty('--ts','1');
+if(t){t.classList.remove('wrap');while(t.scrollWidth>t.clientWidth+1&&ts>0.62){ts=Math.round((ts-0.04)*100)/100;card.style.setProperty('--ts',String(ts));}if(t.scrollWidth>t.clientWidth+1)t.classList.add('wrap');}
+var b=card.querySelector('.c-text'),c=card.querySelector('.c-fit'),ok=true;
+if(b&&c){card.style.setProperty('--scale','1');var base=parseFloat(getComputedStyle(c).fontSize)*0.75,s=1;
+while(over(b,c)&&base*(s-0.04)>=MIN-0.001){s=Math.round((s-0.04)*100)/100;card.style.setProperty('--scale',String(s));}
+card.setAttribute('data-pt',String(Math.round(base*s*10)/10));ok=!over(b,c);}
+var f=card.querySelector('.c-flag');if(f)f.remove();card.classList.toggle('c-overflow',!ok);
+if(!ok){var i=document.createElement('i');i.className='c-flag';i.textContent='Text too long';card.appendChild(i);}return ok;}
+function fit(){var bad=[],min=99;document.querySelectorAll('.card.front').forEach(function(card){if(!fitCard(card)){var n=card.getAttribute('data-title');if(bad.indexOf(n)<0)bad.push(n);}
+var p=parseFloat(card.getAttribute('data-pt')||'99');if(p<min)min=p;});var d=document.documentElement;
+d.setAttribute('data-fit',bad.length?'overflow':'ok');d.setAttribute('data-min-pt',String(min));
+var l=document.querySelector('[data-overflow]');if(l){l.textContent=bad.length?'Text too long on: '+bad.join(', '):'';l.hidden=!bad.length;}}
+window.cardgameFit=fit;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);
+var p=document.querySelector('[data-print]');if(p)p.addEventListener('click',function(){print()});})();</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="cardgame-md">
+<title>Wordloom · box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Libre+Franklin:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--sw:210mm;--sh:297mm;--cw:44mm;--ch:63mm;--k:0.72;--fs:6.6pt}
+@media print{html,body{width:210mm}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#c9cbc6;color:#17191c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 20px;background:#15171a;color:#eceee9;font-size:14px;line-height:1.4}
+.bar b{font-weight:650}
+.bar span{color:#aeb3ad}
+.bar .warn{color:#ffb1b8;font-weight:600;flex-basis:100%}
+.bar button{margin-inline-start:auto;font:650 14px/1 system-ui,sans-serif;background:#f4d35e;color:#15171a;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 64px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.cut{position:absolute;background:#17191c}
+.sheet-label{position:absolute;font:500 2.2mm/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#676c66;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.previews{display:flex;flex-wrap:wrap;gap:44px 56px;justify-content:center;align-items:flex-start;padding:36px 20px 64px}
+.pv{display:flex;flex-direction:column;gap:16px;align-items:center}
+.pv-row{display:flex;gap:12px;align-items:flex-start}
+.pv .card{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.18);border-radius:2.5mm}
+.pv figcaption{font:500 15px/1.35 system-ui,sans-serif;color:#17191c;text-align:center;max-width:52em}
+.pv figcaption b{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.pv figcaption span{display:block;color:#4d524c;font-weight:400;font-size:13.5px}
+@media screen and (max-width:860px){.sheets{zoom:.46}.previews{zoom:.6}}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .sheets{display:block;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.card{position:absolute;width:var(--cw);height:var(--ch);overflow:hidden;font-size:var(--fs);line-height:1.22;overflow-wrap:break-word;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--paper)}
+.card.front{display:flex;flex-direction:column}
+.c-head{flex:none;position:relative;display:flex;align-items:center;gap:.45em;min-width:0}
+.c-title{flex:1 1 auto;min-width:0;margin:0;font-weight:inherit;white-space:nowrap;overflow:hidden;font-size:calc(var(--ts,1)*1.55em);line-height:1.15}
+.c-title.wrap{white-space:normal}
+.c-num{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.c-num b{font-size:1.6em}
+.c-num small{font-size:.56em;text-transform:uppercase;letter-spacing:.06em;margin-top:.2em;white-space:nowrap}
+.c-art{flex:1 1 auto;min-height:20%;position:relative;overflow:hidden;display:grid;place-items:center}
+.c-art .art,.c-art .art-bg{position:absolute;inset:0;width:100%;height:100%}
+.c-art .art-icon{position:relative;width:auto;height:60%;max-width:60%;aspect-ratio:1}
+.c-glyph{position:relative;font-family:var(--display);font-weight:var(--display-weight,700);font-size:5.2em;line-height:1;white-space:nowrap}
+.c-type{flex:none;display:flex;gap:.5em;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7em;line-height:1.3;min-width:0}
+.c-type span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-text{flex:0 1 auto;max-height:47%;min-height:0;overflow:hidden;position:relative}
+.c-fit{font-size:calc(var(--scale,1)*1em)}
+.c-rules{margin:0}
+.c-flavour{margin:.55em 0 0;font-style:italic}
+.c-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:.6em;font-size:.6em;line-height:1.2;min-width:0}
+.c-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
+.ico-inline{width:1.2em;height:1.2em;vertical-align:-.25em}
+.ico .f{fill:var(--icon-fill,none)}
+.ico-inline .f,.c-type .ico .f,.c-foot .ico .f{fill:none}
+.kw{font-weight:700}
+.card.back{display:grid;place-items:center}
+.card.back.rot{transform:rotate(180deg)}
+.c-flag{position:absolute;left:0;right:0;bottom:0;background:#d4142b;color:#fff;font:700 9px/1.6 system-ui,sans-serif;text-align:center;letter-spacing:.04em;font-style:normal}
+@media print{.c-flag{display:none}}
+
+
+.theme-abstract{--paper:#ffffff;--ink:#111214;--muted:#62656b;--accent:#2a44ff;--accent-ink:#ffffff;--line:#111214;
+  --display:"Syne","Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;--text:"Libre Franklin","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;--display-weight:800;
+  --c:#2a44ff;--c-ink:#fff;--c-soft:color-mix(in srgb,var(--c) 16%,#fff);--tip:#f1f1ee;--kw:var(--ink);--table:#e8e7e2;--table-ink:#111214}
+.theme-abstract.card{font-family:var(--text);background:#fff;color:var(--ink)}
+.theme-abstract.card.front{padding:0 0 calc(var(--k)*2.6mm)}
+.theme-abstract .c-art{order:-1;flex:1 1 auto;min-height:38%;background:var(--c);color:var(--c-ink);--icon-fill:color-mix(in srgb,var(--c-ink) 16%,transparent)}
+.theme-abstract .c-art .art-bg{fill:var(--c-ink);opacity:.13}
+.theme-abstract .c-art .art-icon{stroke-width:1.05;height:58%}
+.theme-abstract .c-art.has-shapes{background:var(--c-soft)}
+.theme-abstract .c-head{padding:calc(var(--k)*2.2mm) calc(var(--k)*3mm) 0;gap:.55em;align-items:flex-end}
+.theme-abstract .c-title{order:2;font-family:var(--display);font-weight:800;font-size:calc(var(--ts,1)*1.48em);letter-spacing:-.01em;line-height:1.05}
+.theme-abstract .c-cost{order:1;align-items:flex-start}
+.theme-abstract .c-value{order:3;align-items:flex-end}
+.theme-abstract .c-num b{font-family:var(--display);font-weight:800;font-size:2.05em;line-height:.85;color:var(--c)}
+.theme-abstract .c-num small{font-size:.5em;letter-spacing:.1em;color:var(--muted)}
+.theme-abstract .c-type{justify-content:flex-start;padding:.9mm calc(var(--k)*3mm) 0;font-weight:600;letter-spacing:.14em;font-size:.6em;color:var(--muted);gap:.8em}
+.theme-abstract .c-type .ico{color:var(--c)}
+.theme-abstract .c-text{margin:1.2mm calc(var(--k)*3mm) 0;padding-top:1.2mm;border-top:.25mm solid var(--ink)}
+.theme-abstract .c-rules{line-height:1.25}
+.theme-abstract .kw{font-weight:600;box-shadow:inset 0 -.38em 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.theme-abstract .c-rules .ico-inline{color:var(--c)}
+.theme-abstract .c-flavour{color:var(--muted);font-size:.92em}
+.theme-abstract .c-foot{margin:auto calc(var(--k)*3mm) 0;padding-top:.8mm;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-size:.52em}
+.theme-abstract .c-foot .ico{color:var(--c)}
+.theme-abstract.card.no-text .c-head{padding-bottom:0}
+.theme-abstract.card.back{background:radial-gradient(circle at 36% 40%,#2a44ff 0 27%,transparent 27.3%),radial-gradient(circle at 64% 60%,#ff5a2a 0 27%,transparent 27.3%),#111214;background-blend-mode:screen,normal,normal;color:#fff}
+.theme-abstract .ab-back{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16%}
+.theme-abstract .ab-name{font-family:var(--display);font-weight:700;font-size:calc(var(--k)*7.4pt);letter-spacing:.22em;text-transform:uppercase;color:#fff;text-align:center;max-width:80%}
+.theme-abstract .pg h2{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.theme-abstract .pg h2::before{content:"";display:block;width:6mm;height:6mm;border-radius:50%;background:var(--accent);margin-bottom:2.4mm}
+.theme-abstract .pg .kw{color:var(--ink);font-weight:600}
+.theme-abstract .pg-cover{background:radial-gradient(circle at 18% 16%,#2a44ff 0 22%,transparent 22.3%),radial-gradient(circle at 92% 98%,#ff5a2a 0 30%,transparent 30.3%),#fff;align-items:flex-start;text-align:start}
+.theme-abstract .pg-cover .cv-name{font-size:33pt;letter-spacing:-.02em;margin-top:30mm}
+.theme-abstract .pg-cover .cv-tag{margin:3mm 0 0}
+.theme-abstract .pg-cover .cv-meta{justify-content:flex-start}
+.theme-abstract .pg-back{background:#111214;color:#fff}
+.theme-abstract .pg-back .bk-small{color:#c9cbd0}
+.theme-abstract .bx-front{background:#fff;box-shadow:inset 0 0 0 .3mm #111214}
+.theme-abstract .bx-side,.theme-abstract .bx-lid{background:#2a44ff;color:#fff}
+
+
+.boxwrap{display:flex;justify-content:center;padding:28px 16px 64px}
+.boxsheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 16px 40px rgba(0,0,0,.18)}
+.boxsheet .bx{position:absolute;overflow:hidden}
+.boxsheet .bx.card{border-radius:0}
+.bx-front,.bx-side,.bx-lid,.bx-bottom{background:var(--paper);color:var(--ink);font-family:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bx-front{justify-content:space-between;padding:calc(var(--notch) + 2.5mm) 4mm 4mm;gap:2mm}
+.bx-front .bx-name{font-family:var(--display);font-weight:var(--display-weight,700);font-size:15pt;line-height:1;overflow-wrap:break-word;max-width:100%}
+.bx-front .bx-one{position:relative;width:calc(var(--cw) * var(--bs));height:calc(var(--ch) * var(--bs));flex:none}
+.bx-front .bx-one .card{left:0;top:0;transform:scale(var(--bs));transform-origin:0 0;border-radius:2mm;box-shadow:0 .4mm 1.4mm rgba(0,0,0,.3)}
+.bx-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.6mm 2.6mm;font-size:6.6pt;line-height:1.2}
+.bx-meta span{display:inline-flex;align-items:center;gap:.8mm;white-space:nowrap}
+.bx-meta .ico{width:1.2em;height:1.2em;color:var(--accent)}
+.bx-side{background:var(--accent);color:var(--accent-ink)}
+.bx-side p{transform:rotate(-90deg);white-space:nowrap;font-family:var(--display);font-weight:var(--display-weight,700);font-size:9.5pt;line-height:1;width:var(--len);text-align:center;overflow:hidden;text-overflow:ellipsis}
+.bx-side p small{font-family:var(--text);font-weight:400;font-size:.75em;margin-inline-start:2.5mm;opacity:.85}
+.bx-lid{background:var(--accent);color:var(--accent-ink)}
+.bx-lid p{transform:rotate(180deg);font-family:var(--display);font-weight:var(--display-weight,700);font-size:10pt;line-height:1.05;padding:0 3mm;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bx-bottom{font-size:6.5pt;line-height:1.3;padding:0 3mm;gap:.6mm}
+.bx-bottom b{font-family:var(--display);font-size:1.25em}
+.boxlines{position:absolute;left:0;top:0;width:var(--sw);height:var(--sh);pointer-events:none}
+.boxlines .cut{fill:none;stroke:#17191c;stroke-width:.3}
+.boxlines .fold{fill:none;stroke:#17191c;stroke-width:.25;stroke-dasharray:1.6 1.2}
+.boxlines .glue{stroke:none}
+.boxlines text{font:500 2.4px ui-monospace,"SF Mono",Menlo,monospace;fill:#575c56;letter-spacing:.06px}
+.legend{position:absolute;display:flex;gap:4mm;align-items:center;font:500 2.4mm/1.2 ui-monospace,"SF Mono",Menlo,monospace;color:#575c56;white-space:nowrap}
+.legend i{display:inline-block;width:7mm;height:0;border-top:.3mm solid #17191c;vertical-align:middle;margin-inline-end:1.2mm}
+.legend i.f{border-top-style:dashed}
+.legend i.g{height:2.6mm;border:.2mm solid #9aa09a;background:repeating-linear-gradient(45deg,#c9cdc8 0 .4mm,transparent .4mm 1.3mm)}
+@media screen and (max-width:860px){.boxwrap{zoom:.46}}
+@media print{.boxwrap{display:block;padding:0}.boxsheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="bar"><b dir="auto">Wordloom</b><span>Tuck box · inside 46 × 65 × 21 mm · Depth = 58 cards × 0.32 mm + 2 mm = 20.56 mm, rounded up to 21 mm.</span><span>Print one-sided at 100% on card stock. Cut the solid lines, fold the dashed lines, glue the hatched flaps.</span><button type="button" data-print>Print</button></header>
+<main class="boxwrap theme-abstract"><section class="boxsheet" data-box="46x65x21" aria-label="Tuck box net">
+<div style="left:33.5mm;top:124.5mm;width:46mm;height:65mm" class="bx card back theme-abstract"><div class="ab-back"><p class="ab-name" dir="auto">Wordloom</p></div></div>
+<div class="bx bx-front theme-abstract" style="left:100.5mm;top:124.5mm;width:46mm;height:65mm;--notch:8.36mm;--bs:0.41"><p class="bx-name" dir="auto">Wordloom</p><div class="bx-one"><div class="card front theme-abstract t-letter no-text" style="--c:#2a44ff;--c-ink:#ffffff" data-title="A"><header class="c-head"><h3 class="c-title" dir="auto">A</h3><span class="c-num c-value"><b dir="auto">1</b><small dir="auto">pts</small></span></header><div class="c-art title-art"><svg class="art-bg" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><circle cx="29.29" cy="42.38" r="15.19"/><rect x="57.33" y="45.95" width="26.64" height="26.64" transform="rotate(69.38 70.65 59.27)"/><circle cx="20.92" cy="21.29" r="20.87"/></svg><span class="c-glyph" dir="auto">A</span></div><p class="c-type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="8"/></svg><span dir="auto">Letter</span><span class="c-suit" dir="auto">Indigo</span></p></div></div><p class="bx-meta"><span>58 cards</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle class="f" cx="16.5" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 4.5 2.4 4.5 5.3"/></svg>2–5</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>8+</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>20 min</span></p></div>
+<div class="bx bx-side theme-abstract" style="left:79.5mm;top:124.5mm;width:21mm;height:65mm"><p dir="auto" style="--len:59mm">Wordloom<small>58 cards</small></p></div>
+<div class="bx bx-side theme-abstract" style="left:146.5mm;top:124.5mm;width:21mm;height:65mm"><p dir="auto" style="--len:59mm">Wordloom<small>58 cards</small></p></div>
+<div class="bx bx-lid theme-abstract" style="left:33.5mm;top:103.5mm;width:46mm;height:21mm"><p dir="auto">Wordloom</p></div>
+<div class="bx bx-bottom theme-abstract" style="left:33.5mm;top:189.5mm;width:46mm;height:21mm"><b dir="auto">Wordloom</b><span dir="auto">A print-and-play card game</span></div>
+<svg class="boxlines" viewBox="0 0 210 297" aria-hidden="true">
+<defs><pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".45" height="1.6" fill="#b9beb8"/></pattern></defs>
+<path class="glue" d="M167.5,124.5 L176.5,128.5 L176.5,185.5 L167.5,189.5 Z" fill="url(#hatch)"/><path class="glue" d="M100.5,189.5 L146.5,189.5 L144.5,209 L102.5,209 Z" fill="url(#hatch)"/>
+<path class="fold" d="M33.5,103.5 L79.5,103.5 M33.5,124.5 L79.5,124.5 M79.5,124.5 L100.5,124.5 M146.5,124.5 L167.5,124.5 M79.5,124.5 L79.5,189.5 M100.5,124.5 L100.5,189.5 M146.5,124.5 L146.5,189.5 M167.5,124.5 L167.5,189.5 M33.5,189.5 L167.5,189.5"/>
+<path class="cut" d="M33.5,210.5 L33.5,92.5 A6,6 0 0 1 39.5,86.5 L73.5,86.5 A6,6 0 0 1 79.5,92.5 L79.5,124.5 L80.7,104.5 L98,104.5 L100.5,107.5 L100.5,124.5 L115.14,124.5 A8.36,8.36 0 0 0 131.86,124.5 L146.5,124.5 L146.5,107.5 L149,104.5 L166.3,104.5 L167.5,124.5 L176.5,128.5 L176.5,185.5 L167.5,189.5 L166.3,209.5 L149,209.5 L146.5,206.5 L146.5,189.5 L144.5,209 L102.5,209 L100.5,189.5 L100.5,206.5 L98,209.5 L80.7,209.5 L79.5,189.5 L79.5,210.5 Z"/>
+<text x="172" y="157" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 172 157)">glue</text><text x="123.5" y="200.05" text-anchor="middle" dominant-baseline="middle">glue</text>
+</svg>
+<p class="legend" style="left:33.5mm;top:214.5mm"><span><i></i>cut</span><span><i class="f"></i>fold</span><span><i class="g"></i>glue</span><span dir="auto">Wordloom · 46 × 65 × 21 mm</span></p>
+</section></main>
+<script>(function(){var MIN=6;function over(b,c){return c.scrollHeight>b.clientHeight+1}
+function fitCard(card){var t=card.querySelector('.c-title'),ts=1;card.style.setProperty('--ts','1');
+if(t){t.classList.remove('wrap');while(t.scrollWidth>t.clientWidth+1&&ts>0.62){ts=Math.round((ts-0.04)*100)/100;card.style.setProperty('--ts',String(ts));}if(t.scrollWidth>t.clientWidth+1)t.classList.add('wrap');}
+var b=card.querySelector('.c-text'),c=card.querySelector('.c-fit'),ok=true;
+if(b&&c){card.style.setProperty('--scale','1');var base=parseFloat(getComputedStyle(c).fontSize)*0.75,s=1;
+while(over(b,c)&&base*(s-0.04)>=MIN-0.001){s=Math.round((s-0.04)*100)/100;card.style.setProperty('--scale',String(s));}
+card.setAttribute('data-pt',String(Math.round(base*s*10)/10));ok=!over(b,c);}
+var f=card.querySelector('.c-flag');if(f)f.remove();card.classList.toggle('c-overflow',!ok);
+if(!ok){var i=document.createElement('i');i.className='c-flag';i.textContent='Text too long';card.appendChild(i);}return ok;}
+function fit(){var bad=[],min=99;document.querySelectorAll('.card.front').forEach(function(card){if(!fitCard(card)){var n=card.getAttribute('data-title');if(bad.indexOf(n)<0)bad.push(n);}
+var p=parseFloat(card.getAttribute('data-pt')||'99');if(p<min)min=p;});var d=document.documentElement;
+d.setAttribute('data-fit',bad.length?'overflow':'ok');d.setAttribute('data-min-pt',String(min));
+var l=document.querySelector('[data-overflow]');if(l){l.textContent=bad.length?'Text too long on: '+bad.join(', '):'';l.hidden=!bad.length;}}
+window.cardgameFit=fit;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);
+var p=document.querySelector('[data-print]');if(p)p.addEventListener('click',function(){print()});})();</script>
+</body>
+</html>

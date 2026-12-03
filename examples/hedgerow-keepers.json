@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/cardgame-md.schema.json",
+  "name": "Hedgerow Keepers",
+  "tagline": "Tend one shared garden through four seasons before the frost takes it back.",
+  "designer": "Wren Talbot-Ashe",
+  "players": "1–4",
+  "age": "10+",
+  "time": "30–40 min",
+  "lang": "en",
+  "theme": "parchment",
+  "size": "poker",
+  "paper": "a4",
+  "duplex": "long",
+  "keywords": ["Bloom", "Wilt", "Tend", "Frost", "Harvest"],
+  "types": [
+    { "id": "plant", "label": "Plant", "colour": "#3f6b3a", "icon": "sprout", "costLabel": "water", "valueLabel": "bloom" },
+    { "id": "weather", "label": "Weather", "colour": "#3d5a80", "icon": "cloud", "show": ["art", "type", "rules", "flavour", "foot"] },
+    { "id": "visitor", "label": "Visitor", "colour": "#8a5a1c", "icon": "bee", "costLabel": "water" },
+    { "id": "blight", "label": "Blight", "colour": "#7a2619", "icon": "mushroom", "show": ["art", "type", "rules", "flavour", "foot"] }
+  ],
+  "cards": [
+    { "title": "Foxglove Spire", "type": "plant", "icon": "flower", "cost": 2, "value": 3, "quantity": 3, "rules": "When this plant reaches **Bloom**, every keeper draws one card.", "flavour": "Tall and patient, it counts the bees." },
+    { "title": "Creeping Thyme", "type": "plant", "icon": "leaf", "cost": 1, "value": 1, "quantity": 4, "rules": "**Tend**: move one [drop] from this plant to a plant beside it.", "flavour": "It never asks for much." },
+    { "title": "Old Pear Tree", "type": "plant", "icon": "tree", "cost": 4, "value": 6, "quantity": 2, "rules": "Cannot **Wilt** while it holds two or more [drop]. At **Harvest**, score 2 extra for each Visitor beside it.", "flavour": "Planted by someone whose name the gate still remembers." },
+    { "title": "Moon Daisy", "type": "plant", "icon": "flower", "cost": 1, "value": 2, "quantity": 4, "rules": "Ignores the first **Frost** each season." },
+    { "title": "Runner Beans", "type": "plant", "icon": "sprout", "cost": 2, "value": 2, "quantity": 4, "rules": "**Tend** twice in one turn without paying the second [drop]." },
+    { "title": "Night Mallow", "type": "plant", "icon": "moon", "cost": 3, "value": 4, "quantity": 2, "rules": "Blooms only in the Autumn and Winter rows. When it **Blooms**, remove one Blight card from play." },
+    { "title": "Soft Rain", "type": "weather", "icon": "drop", "quantity": 4, "rules": "Add one [drop] to every plant in the active row.", "flavour": "The kind you can stand in." },
+    { "title": "Long Sun", "type": "weather", "icon": "sun", "quantity": 3, "rules": "Every plant with no [drop] must **Wilt**. Plants with [drop] move one step toward **Bloom**." },
+    { "title": "Early Frost", "type": "weather", "icon": "snowflake", "quantity": 3, "rules": "**Frost**: the weakest plant in the active row **Wilts**. If there is a tie, the keepers choose." },
+    { "title": "Still Morning", "type": "weather", "icon": "cloud", "quantity": 2, "rules": "Nothing happens. Each keeper may **Tend** once for free." },
+    { "title": "Wandering Bee", "type": "visitor", "icon": "bee", "cost": 1, "quantity": 3, "rules": "Place beside a plant. That plant reaches **Bloom** one step sooner." },
+    { "title": "Garden Snail", "type": "visitor", "icon": "snail", "cost": 0, "quantity": 2, "rules": "Place beside a plant. While it stays, that plant cannot be targeted by Blight." },
+    { "title": "Grey Mould", "type": "blight", "icon": "mushroom", "quantity": 3, "rules": "Attach to the plant with the most [drop]. It loses one [drop] at the start of each season.", "flavour": "It arrives in the night and stays for supper." },
+    { "title": "Bindweed", "type": "blight", "icon": "leaf", "quantity": 2, "rules": "Attach to any plant. That plant cannot **Bloom** until a keeper discards two cards to clear it." }
+  ],
+  "rules": "# The idea\nYou and your fellow keepers share one garden. Over four seasons you plant, water and protect it. You win together if the garden holds **12 Bloom points** at the final **Harvest**. You lose together if every plant **Wilts**.\n\n# Set up\n1. Shuffle the Weather and Blight cards together. This is the Season deck.\n2. Shuffle the Plant and Visitor cards together. This is the Seed deck.\n3. Lay out four rows of space on the table: Spring, Summer, Autumn and Winter.\n4. Give each keeper three [drop] tokens and deal four Seed cards to each.\n\n> Coins, beads or buttons all work as [drop] tokens. You need about thirty.\n\n# A season\nEach season has three rounds. In a round, each keeper takes one turn, then you reveal the top card of the Season deck.\n\n## Your turn\nDo two of these, in any order. You may do the same thing twice.\n- **Plant**: pay the water cost in [drop] and place a Plant in the active row.\n- **Tend**: move one of your [drop] onto any plant.\n- **Draw**: take one card from the Seed deck.\n- **Share**: give one card or one [drop] to another keeper.\n\n## Season cards\nWeather happens at once and then goes to the discard pile. Blight attaches to a plant and stays until a keeper clears it.\n\n# Bloom and Wilt\nA plant reaches **Bloom** when it holds as many [drop] as its bloom value. Turn it sideways. A plant that **Wilts** is turned face down; it scores nothing.\n\n# Harvest\nAfter Winter, add up the bloom values of every plant that reached **Bloom**. Add any extra points from card text. Reach 12 and the garden is yours for another year.\n\n> Playing alone? Take two turns in each round and keep one hand of six cards.\n\n# Talking\nKeepers may show their hands and plan out loud. The garden is shared, and so is every secret.",
+  "box": { "thickness": 0.32 },
+  "table": { "hand": 4 }
+}
